@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EIU NurPath 2026 — Điều dưỡng EIU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<!-- ==================== LOGIN GATE (@eiu.edu.vn ONLY) ==================== -->
+<div id="loginOverlay" class="login-overlay">
+  <div class="login-card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+      <div class="brand-icon">🩺</div>
+      <div>
+        <div class="brand-title-row">
+          <h1 style="font-size:var(--fs-xl);font-weight:700;color:var(--text)">EIU NurPath</h1>
+          <span class="brand-pill">2026</span>
+        </div>
+        <p style="font-size:var(--fs-xs);color:var(--muted)">Điều dưỡng EIU (7720301) • QĐ 221/QĐ-ĐHQTMĐ</p>
+      </div>
+    </div>
+    <p style="font-size:var(--fs-sm);color:var(--text-sec);margin-bottom:14px">
+      Hệ thống chỉ cho phép đăng nhập bằng tài khoản nội bộ có đuôi miền <strong style="color:var(--sky)">@eiu.edu.vn</strong>. Dữ liệu lộ trình và danh sách cố vấn được lưu tách biệt theo từng tài khoản.
+    </p>
+    <div id="loginErr" class="inline-err"></div>
+    <form id="loginForm">
+      <div class="form-group">
+        <label class="form-lbl" for="loginEmail">Email EIU (@eiu.edu.vn) *</label>
+        <input id="loginEmail" class="input" type="email" placeholder="vd: linh.nguyen.nur26@eiu.edu.vn" required>
+        <div id="loginDomainHint" style="font-size:var(--fs-xs);color:var(--muted);margin-top:4px">Nhập email có đuôi @eiu.edu.vn để xác thực.</div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-lbl" for="loginName">Họ và tên</label>
+          <input id="loginName" class="input" type="text" placeholder="Nguyễn Thùy Linh">
+        </div>
+        <div class="form-group">
+          <label class="form-lbl" for="loginMssv">MSSV / Mã GV</label>
+          <input id="loginMssv" class="input" type="text" placeholder="2677203018">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-lbl" for="loginRole">Vai trò</label>
+        <select id="loginRole" class="input">
+          <option value="student">Sinh viên</option>
+          <option value="advisor">Cố vấn / Giảng viên</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">🔐 Đăng nhập vào EIU NurPath 2026</button>
+    </form>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+      <div style="font-size:var(--fs-xs);color:var(--muted);margin-bottom:8px;font-weight:700">Trải nghiệm nhanh / Kiểm thử miền:</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <button type="button" id="btnDemoSv" class="btn btn-secondary btn-sm btn-block" style="justify-content:flex-start">👩‍🎓 SV Mẫu: linh.nguyen.nur26@eiu.edu.vn</button>
+        <button type="button" id="btnDemoAdvisor" class="btn btn-teal btn-sm btn-block" style="justify-content:flex-start">👨‍🏫 Cố vấn / GV: covan.khsk@eiu.edu.vn</button>
+        <button type="button" id="btnTestBlockGmail" class="btn btn-rose btn-sm btn-block" style="justify-content:flex-start">🚫 Thử chặn: sinhvien@gmail.com</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== APP SHELL ==================== -->
+<div class="app-shell">
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <!-- Fixed Slim Left-Edge Rail when Sidebar is Collapsed on Desktop -->
+  <div class="left-rail" id="leftRail">
+    <button class="rail-btn" id="btnRailExpand" title="Mở Menu trái">☰</button>
+    <button class="rail-btn active" data-tab="overview" title="01. Tổng quan">🏠</button>
+    <button class="rail-btn" data-tab="standard" title="02. Lộ trình chuẩn (186 TC)">🗺️</button>
+    <button class="rail-btn" data-tab="custom" title="03. Tự thiết kế lộ trình">✍️</button>
+    <button class="rail-btn" data-tab="simulator" title="04. Mô phỏng trễ tiến độ">⚡</button>
+    <button class="rail-btn" id="railAdvisorBtn" data-tab="advisor" title="05. Cố vấn / Giảng viên" style="display:none;color:var(--teal);border-color:rgba(45,212,191,.4)">🎓</button>
+    <button class="rail-btn" id="btnRailTheme" style="margin-top:auto" title="Đổi giao diện Sáng / Tối">☀️</button>
+    <button class="rail-btn" id="btnRailAccount" title="Hồ sơ tài khoản @eiu.edu.vn">
+      <span class="avatar" id="railAvatar" style="width:28px;height:28px;font-size:11px">SV</span>
+    </button>
+  </div>
+
+  <!-- Left Collapsible Sidebar Menu -->
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">
+      <div class="brand-left">
+        <div class="brand-icon">🩺</div>
+        <div style="min-width:0">
+          <div class="brand-title-row">
+            <span class="brand-title">EIU NurPath</span>
+            <span class="brand-pill">2026</span>
+          </div>
+          <div class="brand-sub">Điều dưỡng EIU • 186 TC</div>
+        </div>
+      </div>
+      <button id="btnSidebarToggle" class="collapse-btn" title="Ẩn/Hiện Menu trái">☰</button>
+    </div>
+
+    <div class="nav-section-lbl">Không gian làm việc</div>
+    <nav class="nav-list">
+      <button class="nav-btn active" data-tab="overview"><span>🏠 01. Tổng quan</span></button>
+      <button class="nav-btn" data-tab="standard"><span>🗺️ 02. Lộ trình chuẩn</span><span class="nav-badge" id="navStdBadge">186 TC</span></button>
+      <button class="nav-btn" data-tab="custom"><span>✍️ 03. Tự thiết kế</span><span class="nav-badge" id="navCustomBadge">0 TC</span></button>
+      <button class="nav-btn" data-tab="simulator"><span>⚡ 04. Mô phỏng trễ</span></button>
+      <button class="nav-btn advisor-nav" id="navAdvisorBtn" data-tab="advisor" style="display:none"><span>🎓 05. Cố vấn / GV</span><span class="nav-badge">GV</span></button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button id="btnSideTheme" class="btn btn-secondary btn-sm btn-block" title="Chuyển chế độ màu nền">☀️ Chuyển sang nền Sáng</button>
+      <select id="globalIelts" class="select-sm" style="width:100%" title="Trình độ Tiếng Anh hiện tại">
+        <option value="none">🌐 Tiếng Anh: Chưa đạt 5.5</option>
+        <option value="5.5">🌐 IELTS 5.5 / Level 5</option>
+        <option value="6.0">🌐 IELTS 6.0+</option>
+      </select>
+      <button id="btnSideAccount" class="side-acc" title="Mở hồ sơ tài khoản @eiu.edu.vn">
+        <span class="avatar" id="sideAvatar">SV</span>
+        <span class="side-acc-meta">
+          <div style="display:flex;align-items:center;gap:5px">
+            <span class="side-acc-name" id="sideUserName">Sinh viên EIU</span>
+            <span class="badge b-sky" id="sideRolePill" style="padding:0 5px;font-size:10px">SV</span>
+          </div>
+          <div class="side-acc-email" id="sideUserEmail">chưa đăng nhập</div>
+        </span>
+      </button>
+      <div class="side-utils">
+        <button id="btnSideShare" class="btn btn-secondary btn-xs" title="Mã chia sẻ lộ trình">🔗 Mã</button>
+        <button id="btnSideCsv" class="btn btn-secondary btn-xs" title="Xuất CSV">⬇️ CSV</button>
+        <button id="btnSideReset" class="btn btn-rose btn-xs" title="Khôi phục dữ liệu tài khoản">↺ Reset</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace (No Desktop Topbar) -->
+  <div class="main-wrap">
+    <!-- Mobile Compact Drawer Bar (<= 960px only) -->
+    <div class="mobile-bar">
+      <button id="btnMobileMenu" class="btn btn-secondary btn-sm">☰ Menu</button>
+      <div class="mobile-brand">
+        <span class="mobile-brand-name">EIU NurPath</span>
+        <span class="brand-pill">2026</span>
+      </div>
+      <button id="btnMobileTheme" class="btn btn-secondary btn-sm" title="Đổi nền Sáng / Tối">☀️</button>
+    </div>
+
+    <main class="content">
+      <!-- ==================== TAB 01: TỔNG QUAN ==================== -->
+      <section id="overview" class="tab-view active">
+        <div class="ov-grid">
+          <div class="card" id="ovProfileCard"></div>
+          <div class="card">
+            <div style="margin-bottom:10px">
+              <h2 style="font-size:var(--fs-lg);font-weight:700;color:var(--text)">🔍 Tìm kiếm môn học tức thì</h2>
+              <p style="font-size:var(--fs-xs);color:var(--muted)">Tra cứu toàn bộ 56 học phần chuẩn & 33 môn tự chọn CTĐT 2026 theo mã, tên, khối kiến thức hoặc điều kiện tiên quyết.</p>
+            </div>
+            <input id="ovSearchInput" class="input" type="text" placeholder="Nhập mã môn, tên môn hoặc điều kiện (VD: NUR 313, Dược lý, IELTS 6.0, Tự chọn)...">
+            <div class="search-results" id="ovSearchResults"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 02: LỘ TRÌNH CHUẨN (186 TC) ==================== -->
+      <section id="standard" class="tab-view">
+        <div class="ref-banner">
+          <div style="font-size:var(--fs-md);font-weight:700;color:var(--teal)" id="stdRefHeadline">✅ Lộ trình tham khảo hoàn chỉnh: 186 / 186 TC (56 học phần • 4 năm học)</div>
+          <div class="cal-strip">
+            <span class="cal-pill"><strong style="color:var(--sky)">HK1–HK3:</strong> 10w học + 2w thi (≤18 TC)</span>
+            <span class="cal-pill"><strong style="color:var(--amber)">HK HÈ:</strong> 8w học + 2w thi (≤10 TC)</span>
+            <span class="cal-pill"><strong style="color:var(--teal)">Năm 1 HK Hè:</strong> GDQP (MET 100)</span>
+            <span class="cal-pill"><strong style="color:var(--emerald)">Nghỉ hè:</strong> 3–6 tuần giữa các năm</span>
+          </div>
+          <div class="block-strip" id="stdBlockStrip"></div>
+        </div>
+
+        <div class="subtab-bar">
+          <button class="subtab-btn active" data-subtab="grid">🗺️ Lưới Lộ trình 186 TC</button>
+          <button class="subtab-btn" data-subtab="electives" id="btnSubtabElec">🧩 Danh mục Tự chọn</button>
+        </div>
+
+        <div id="std-sub-grid">
+          <div class="toolbar">
+            <input id="stdSearch" class="input" style="max-width:215px" type="text" placeholder="🔍 Lọc mã hoặc tên môn...">
+            <select id="stdYear" class="select-sm">
+              <option value="all">Tất cả 4 năm</option>
+              <option value="1">Năm 1</option>
+              <option value="2">Năm 2</option>
+              <option value="3">Năm 3</option>
+              <option value="4">Năm 4</option>
+            </select>
+            <select id="stdBlock" class="select-sm">
+              <option value="all">Tất cả khối kiến thức</option>
+              <option value="DC">Giáo dục đại cương (52 TC)</option>
+              <option value="CSN">Cơ sở ngành (48 TC)</option>
+              <option value="NGANH">Kiến thức ngành (64 TC)</option>
+              <option value="CN">Chuyên ngành & bổ trợ (16 TC)</option>
+              <option value="TN">Khóa luận tốt nghiệp (6 TC)</option>
+              <option value="COND">Điều kiện (GDTC/GDQP)</option>
+            </select>
+            <button id="btnStdBottleneck" class="btn btn-amber btn-sm">🔥 Môn nút cổ chai (0)</button>
+            <label class="check-lbl"><input type="checkbox" id="chkStdSummer" checked><span>Hiện HK Hè</span></label>
+            <button id="btnStdAddCourse" class="btn btn-primary btn-sm">＋ Thêm môn</button>
+          </div>
+          <div class="roadmap-layout">
+            <div class="sem-grid" id="stdSemesterGrid"></div>
+            <aside class="card inspector" id="stdInspector"></aside>
+          </div>
+        </div>
+
+        <div id="std-sub-electives" style="display:none">
+          <div class="toolbar" style="justify-content:space-between">
+            <div style="font-size:var(--fs-sm);color:var(--muted)">Chọn 1 môn đại diện trong từng nhóm để hoán đổi trực tiếp vào Lộ trình chuẩn 186 TC.</div>
+            <input id="stdElecSearch" class="input" style="max-width:260px" type="text" placeholder="🔍 Lọc môn tự chọn...">
+          </div>
+          <div class="elec-grid" id="stdElectiveGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 03: TỰ THIẾT KẾ LỘ TRÌNH ==================== -->
+      <section id="custom" class="tab-view">
+        <div class="card" style="margin-bottom:14px">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+            <div style="display:flex;flex-wrap:wrap;gap:7px" id="customStatsStrip"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center">
+              <select id="customYearFilter" class="select-sm"></select>
+              <button id="btnSaveProfile" class="btn btn-primary">💾 Lưu vào hồ sơ sinh viên</button>
+              <button id="btnSendAdvisorCode" class="btn btn-teal">📤 Tạo mã gửi Cố vấn (EIU26_...)</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+            <button id="btnBatchImport" class="btn btn-secondary btn-sm">📋 Nhập điểm nhanh</button>
+            <button id="btnLoadTemplate" class="btn btn-secondary btn-sm">📥 Nạp mẫu từ Lộ trình chuẩn</button>
+            <button id="btnCustomAddCourse" class="btn btn-secondary btn-sm">＋ Thêm môn tự tạo</button>
+            <button id="btnCustomCsv" class="btn btn-secondary btn-sm">⬇️ Xuất CSV cá nhân</button>
+            <button id="btnCustomClear" class="btn btn-rose btn-sm">🗑️ Xóa trống</button>
+            <span id="customDirtyBadge" style="margin-left:auto;font-size:var(--fs-xs);align-self:center"></span>
+          </div>
+        </div>
+
+        <div class="custom-layout">
+          <div class="card">
+            <div style="font-weight:700;font-size:var(--fs-md);margin-bottom:8px;color:var(--text)">📦 Kho học phần CTĐT 2026</div>
+            <input id="bankSearch" class="input" type="text" placeholder="🔍 Tìm mã hoặc tên môn...">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
+              <select id="bankFilter" class="select-sm">
+                <option value="unplaced">Chưa xếp</option>
+                <option value="all">Tất cả môn</option>
+                <option value="placed">Đã xếp</option>
+              </select>
+              <select id="bankBlock" class="select-sm">
+                <option value="all">Mọi khối</option>
+                <option value="DC">Đại cương</option>
+                <option value="CSN">Cơ sở ngành</option>
+                <option value="NGANH">Ngành</option>
+                <option value="CN">Chuyên ngành</option>
+                <option value="TN">Khóa luận</option>
+                <option value="COND">Điều kiện</option>
+              </select>
+            </div>
+            <select id="bankTargetSem" class="select-sm" style="width:100%;margin-top:6px"></select>
+            <div class="bank-list" id="customBankList"></div>
+          </div>
+          <div class="sem-grid" id="customSemGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 04: MÔ PHỎNG TRỄ TIẾN ĐỘ ==================== -->
+      <section id="simulator" class="tab-view">
+        <div class="card" style="margin-bottom:14px" id="simProfileStrip"></div>
+        <div id="simBody"></div>
+      </section>
+
+      <!-- ==================== TAB 05: CỐ VẤN / GIẢNG VIÊN ==================== -->
+      <section id="advisor" class="tab-view">
+        <!-- Panel A: Nhập mã & Tra cứu Sinh viên -->
+        <div class="card" style="margin-bottom:14px">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+            <div>
+              <h2 style="font-size:var(--fs-lg);font-weight:700;color:var(--teal)">🎓 Không gian Cố vấn học tập / Giảng viên</h2>
+              <p style="font-size:var(--fs-xs);color:var(--muted)">Dán mã chia sẻ <code class="mono" style="color:var(--sky)">EIU26_...</code> hoặc đường dẫn <code class="mono" style="color:var(--sky)">#plan=...</code> từ sinh viên để kiểm toán lộ trình & tiến độ học tập.</p>
+            </div>
+            <span class="badge b-teal" id="advAccountBadge">GV</span>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="advCodeInput" class="input mono" style="flex:1;min-width:240px" placeholder="Dán mã EIU26_... hoặc URL #plan=EIU26_... của sinh viên vào đây">
+            <button id="btnAdvCheckCode" class="btn btn-primary">🔍 Kiểm tra & Lưu vào danh sách</button>
+          </div>
+          <div id="advCodeErr" class="inline-err" style="margin-top:8px;margin-bottom:0"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;padding-top:11px;border-top:1px solid var(--border)">
+            <button id="btnAdvDemo1" class="btn btn-secondary btn-sm">👩‍🎓 Nạp SV mẫu 1 (Nguyễn Thùy Linh — Đúng tiến độ, thiếu IELTS 6.0)</button>
+            <button id="btnAdvDemo2" class="btn btn-amber btn-sm">👨‍🎓 Nạp SV mẫu 2 (Trần Minh Khoa — Rớt NUR 313, có xung đột & quá tải)</button>
+            <button id="btnAdvScanLocal" class="btn btn-teal btn-sm">💻 Quét hồ sơ SV trên trình duyệt này</button>
+          </div>
+        </div>
+
+        <!-- Panel B KPIs -->
+        <div class="adv-kpi-grid" id="advKpiGrid"></div>
+
+        <!-- Panel B (Roster) + Panel C (Student Audit Dashboard) -->
+        <div class="adv-workspace">
+          <div class="card">
+            <div style="font-weight:700;font-size:var(--fs-md);color:var(--text);margin-bottom:8px">📋 Danh sách Sinh viên đang theo dõi</div>
+            <input id="advRosterSearch" class="input" type="text" placeholder="🔍 Tìm tên, MSSV, email...">
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px" id="advFilterChips">
+              <button class="btn btn-xs btn-primary" data-adv-filter="all">Tất cả</button>
+              <button class="btn btn-xs btn-secondary" data-adv-filter="conflict">⚠️ Có xung đột</button>
+              <button class="btn btn-xs btn-secondary" data-adv-filter="ielts">🌐 Thiếu IELTS 6.0</button>
+              <button class="btn btn-xs btn-secondary" data-adv-filter="ok">✅ Ổn định</button>
+            </div>
+            <div class="roster-list" id="advRosterList"></div>
+          </div>
+
+          <div id="advAuditPanel"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div id="toastBox" class="toast-box"></div>
+
+<!-- ==================== MODALS ==================== -->
+<div id="courseModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title" id="courseModalTitle">＋ Thêm môn học mới</h3>
+      <button class="btn btn-secondary btn-sm" data-close="courseModal">✕</button>
+    </div>
+    <div id="courseFormErr" class="inline-err"></div>
+    <form id="courseForm">
+      <input type="hidden" id="cfMode" value="add-std">
+      <input type="hidden" id="cfOrigCode" value="">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-lbl">Mã môn *</label>
+          <input id="cfCode" class="input mono" placeholder="VD: NUR 499">
+        </div>
+        <div class="form-group">
+          <label class="form-lbl">Khối kiến thức</label>
+          <select id="cfBlock" class="input">
+            <option value="DC">Giáo dục đại cương (DC)</option>
+            <option value="CSN">Cơ sở ngành (CSN)</option>
+            <option value="NGANH">Kiến thức ngành (NGANH)</option>
+            <option value="CN">Chuyên ngành & bổ trợ (CN)</option>
+            <option value="TN">Khóa luận tốt nghiệp (TN)</option>
+            <option value="COND">Điều kiện (COND)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">Tên môn học *</label>
+        <input id="cfName" class="input" placeholder="VD: Chuyên đề Điều dưỡng lâm sàng">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-lbl">Số tín chỉ (Quarter)</label>
+          <input id="cfCredits" class="input" type="number" min="0" max="12" value="3">
+        </div>
+        <div class="form-group">
+          <label class="form-lbl">Học kỳ xếp</label>
+          <select id="cfSlot" class="input"></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-lbl">Điều kiện Tiếng Anh</label>
+          <select id="cfIelts" class="input">
+            <option value="">Không yêu cầu</option>
+            <option value="IELTS 5.5/ Level 5">IELTS 5.5/ Level 5</option>
+            <option value="IELTS 6.0">IELTS 6.0</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-lbl">Tiên quyết (cách nhau dấu phẩy)</label>
+          <input id="cfPrereq" class="input mono" placeholder="VD: NUR 207, BSC 316">
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+        <button type="button" class="btn btn-secondary" data-close="courseModal">Hủy</button>
+        <button type="submit" class="btn btn-primary">💾 Lưu môn học</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="batchModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title">📋 Nhập điểm nhanh (Batch Import)</h3>
+      <button class="btn btn-secondary btn-sm" data-close="batchModal">✕</button>
+    </div>
+    <p style="font-size:var(--fs-xs);color:var(--muted);margin-bottom:10px">
+      Dán danh sách mã môn (cách nhau bởi dấu phẩy, xuống dòng hoặc dấu chấm phẩy) để tự động xếp và cập nhật trạng thái hàng loạt trong Lộ trình cá nhân.
+    </p>
+    <div class="form-group">
+      <label class="form-lbl">Trạng thái áp dụng</label>
+      <select id="batchStatus" class="input">
+        <option value="passed">✅ Đã đạt (Passed)</option>
+        <option value="studying">📘 Đang học (Studying)</option>
+        <option value="failed">❌ Chưa đạt (Failed)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-lbl">Danh sách mã môn</label>
+      <textarea id="batchCodes" class="input mono" placeholder="VD: POLS 133, LAWS 122, BIO 110, BSC 107, BSC 108, NUR 101"></textarea>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button class="btn btn-secondary" data-close="batchModal">Hủy</button>
+      <button id="btnApplyBatch" class="btn btn-primary">Áp dụng hàng loạt</button>
+    </div>
+  </div>
+</div>
+
+<div id="accountModal" class="modal-overlay">
+  <div class="modal-box" style="max-width:460px">
+    <div class="modal-head">
+      <h3 class="modal-title">👤 Hồ sơ tài khoản @eiu.edu.vn</h3>
+      <button class="btn btn-secondary btn-sm" data-close="accountModal">✕</button>
+    </div>
+    <div id="accErr" class="inline-err"></div>
+    <form id="accountForm">
+      <div class="form-group">
+        <label class="form-lbl">Email EIU (@eiu.edu.vn) — Đổi email để chuyển tài khoản</label>
+        <input id="accEmail" class="input" type="email" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-lbl">Họ và tên</label>
+          <input id="accName" class="input" type="text">
+        </div>
+        <div class="form-group">
+          <label class="form-lbl">MSSV / Mã GV</label>
+          <input id="accMssv" class="input" type="text">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">Vai trò (chuyển nhanh Sinh viên ↔ Cố vấn / Giảng viên)</label>
+        <select id="accRole" class="input">
+          <option value="student">Sinh viên</option>
+          <option value="advisor">Cố vấn / Giảng viên</option>
+        </select>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px">
+        <button type="button" id="btnLogout" class="btn btn-rose btn-sm">🚪 Đăng xuất</button>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn btn-secondary btn-sm" data-close="accountModal">Đóng</button>
+          <button type="submit" class="btn btn-primary btn-sm">💾 Lưu hồ sơ</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="shareModal" class="modal-overlay">
+  <div class="modal-box" style="max-width:540px">
+    <div class="modal-head">
+      <h3 class="modal-title">🔗 Mã chia sẻ lộ trình cho Cố vấn (EIU26_...)</h3>
+      <button class="btn btn-secondary btn-sm" data-close="shareModal">✕</button>
+    </div>
+    <p style="font-size:var(--fs-xs);color:var(--muted);margin-bottom:10px">
+      Mã này đóng gói đầy đủ Hồ sơ sinh viên, trình độ IELTS, danh sách học kỳ và toàn bộ môn học kèm trạng thái để Cố vấn/Giảng viên kiểm toán ngay trong Tab 05.
+    </p>
+    <div class="form-group">
+      <label class="form-lbl">Mã chia sẻ rút gọn (EIU26_...)</label>
+      <div style="display:flex;gap:6px">
+        <input id="shareCodeOut" class="input mono" readonly>
+        <button id="btnCopyCode" class="btn btn-primary btn-sm">Sao chép</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-lbl">Đường dẫn chia sẻ (#plan=...)</label>
+      <div style="display:flex;gap:6px">
+        <input id="shareLinkOut" class="input" readonly>
+        <button id="btnCopyLink" class="btn btn-secondary btn-sm">Sao chép</button>
+      </div>
+    </div>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+      <label class="form-lbl">Nạp mã chia sẻ vào Lộ trình cá nhân</label>
+      <div style="display:flex;gap:6px">
+        <input id="shareCodeIn" class="input mono" placeholder="Dán mã EIU26_... vào đây">
+        <button id="btnApplyShare" class="btn btn-teal btn-sm">Nạp mã</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="resetModal" class="modal-overlay">
+  <div class="modal-box" style="max-width:430px">
+    <div class="modal-head">
+      <h3 class="modal-title">↺ Khôi phục dữ liệu tài khoản</h3>
+      <button class="btn btn-secondary btn-sm" data-close="resetModal">✕</button>
+    </div>
+    <p style="font-size:var(--fs-sm);color:var(--text-sec);margin-bottom:14px">
+      Thao tác này chỉ xóa kho dữ liệu cục bộ của email đang đăng nhập (<code class="mono" style="color:var(--sky)" id="resetKeyLbl"></code>), khôi phục Lộ trình chuẩn 186 TC gốc và đặt lại 16 học kỳ trống ở Mục 03.
+    </p>
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button class="btn btn-secondary" data-close="resetModal">Hủy</button>
+      <button id="btnConfirmReset" class="btn btn-rose">Xác nhận khôi phục</button>
+    </div>
+  </div>
+</div>
+<script src="./courses-2026.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
