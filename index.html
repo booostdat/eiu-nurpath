@@ -109,7 +109,6 @@ button{cursor:pointer;border:none;background:none}
 .app-shell{display:none;min-height:100vh;width:100%}
 .app-shell.authenticated{display:flex}
 
-/* Slim Left-Edge Rail (Desktop Collapsed State) */
 .left-rail{
   position:fixed;inset:0 auto 0 0;width:var(--rail-w);background:var(--surface);
   border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;
@@ -119,12 +118,11 @@ button{cursor:pointer;border:none;background:none}
 body.menu-collapsed .left-rail{transform:translateX(0)}
 .rail-btn{
   width:40px;height:40px;min-height:40px;border-radius:11px;display:grid;place-items:center;
-  background:var(--card2);border:1px solid var(--border2);color:var(--text);font-size:17px;transition:.15s;
+  background:var(--card2);border:1px solid var(--border2);color:var(--text);font-size:14px;transition:.15s;
 }
 .rail-btn:hover{border-color:var(--sky);color:var(--sky);background:rgba(56,189,248,.12)}
 .rail-btn.active{background:rgba(56,189,248,.18);border-color:var(--sky);color:var(--sky)}
 
-/* Full Left Sidebar */
 .sidebar{
   position:fixed;inset:0 auto 0 0;width:var(--sidebar-w);background:var(--surface);
   border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:45;
@@ -133,7 +131,6 @@ body.menu-collapsed .left-rail{transform:translateX(0)}
 body.menu-collapsed .sidebar{transform:translateX(-100%)}
 .sidebar-backdrop{display:none;position:fixed;inset:0;background:var(--overlay);z-index:44}
 
-/* Mobile Compact Drawer Bar (Hidden on Desktop > 960px) */
 .mobile-bar{
   display:none;position:sticky;top:0;z-index:41;
   background:var(--surface);border-bottom:1px solid var(--border);
@@ -147,10 +144,10 @@ body.menu-collapsed .sidebar{transform:translateX(-100%)}
   display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
 .brand-left{display:flex;align-items:center;gap:9px;min-width:0}
-.brand-icon{
-  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+.brand-mark{
+  width:34px;height:34px;border-radius:9px;flex-shrink:0;
   background:linear-gradient(135deg,#0284c7,#0d9488);
-  display:grid;place-items:center;font-size:18px;color:#fff;
+  display:grid;place-items:center;font-family:var(--font-mono);font-size:12px;font-weight:700;color:#fff;
   box-shadow:0 4px 12px rgba(2,132,199,.25);
 }
 .brand-title-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -181,12 +178,15 @@ html[data-theme="light"] .nav-btn.active{background:#e0f2fe;color:#0c4a6e;border
 .nav-btn.advisor-nav.active{background:rgba(45,212,191,.18);color:var(--teal);border-color:var(--teal)}
 .nav-btn.student-nav{border-color:rgba(56,189,248,.28);background:rgba(56,189,248,.07)}
 .nav-btn.student-nav.active{background:rgba(56,189,248,.18);color:var(--sky);border-color:var(--sky)}
+.nav-btn.admin-nav{border-color:rgba(251,113,133,.34);background:rgba(251,113,133,.08)}
+.nav-btn.admin-nav.active{background:rgba(251,113,133,.18);color:var(--rose);border-color:var(--rose)}
 .nav-badge{
   margin-left:auto;font-family:var(--font-mono);font-size:10.5px;font-weight:600;
   padding:2px 7px;border-radius:99px;background:var(--badge-slate-bg);color:var(--badge-slate-tx);flex-shrink:0;
 }
 .nav-btn.active .nav-badge{background:rgba(56,189,248,.22);color:var(--sky)}
 .nav-btn.advisor-nav .nav-badge{background:rgba(45,212,191,.22);color:var(--teal)}
+.nav-btn.admin-nav .nav-badge{background:rgba(251,113,133,.22);color:var(--rose)}
 html[data-theme="light"] .nav-btn.active .nav-badge{background:#bae6fd;color:#0c4a6e}
 
 .sidebar-footer{
@@ -402,7 +402,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
 .sim-table th,.sim-table td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
 .sim-table th{color:var(--muted);font-weight:700;text-transform:uppercase;background:var(--card2)}
 
-/* ==================== TAB 05: ADVISOR / LECTURER WORKSPACE ==================== */
+/* ==================== TAB 05 (ADVISOR): LECTURER WORKSPACE ==================== */
 .adv-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 .adv-workspace{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
 .roster-list{display:flex;flex-direction:column;gap:8px;max-height:660px;overflow-y:auto;padding-right:3px;margin-top:10px}
@@ -420,61 +420,84 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
 .audit-list{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-xs);max-height:200px;overflow-y:auto}
 .audit-row{padding:6px 8px;border-radius:8px;background:var(--card);border:1px solid var(--border)}
 
-/* ==================== TAB 05 (SV): PDF TIMETABLE & RECOMMENDATIONS ==================== */
+/* ==================== TAB 05 (STUDENT): PDF TIMETABLE & CLASH DETECTOR ==================== */
 .pdf-dropzone{
-  border:2px dashed rgba(56,189,248,.45);border-radius:14px;padding:18px;
-  background:rgba(56,189,248,.05);text-align:center;transition:.15s;cursor:pointer;
+  border:2px dashed rgba(56,189,248,.45);border-radius:13px;
+  background:rgba(56,189,248,.05);padding:16px;text-align:center;
+  transition:.15s;cursor:pointer;
 }
-.pdf-dropzone:hover,.pdf-dropzone.drag-over{border-color:var(--sky);background:rgba(56,189,248,.12)}
-.pdf-filter-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
-.week-bar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;align-items:center}
+.pdf-dropzone:hover,.pdf-dropzone.dragover{border-color:var(--sky);background:rgba(56,189,248,.12)}
+.pdf-filter-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+.clash-banner{
+  background:rgba(251,113,133,.11);border:1px solid rgba(251,113,133,.4);
+  border-radius:12px;padding:12px 14px;margin-top:12px;
+}
+.clash-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:7px 10px;border-radius:9px;background:var(--card);border:1px solid rgba(251,113,133,.3);
+  font-size:var(--fs-xs);margin-top:6px;
+}
+.week-bar{
+  display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;
+}
 .week-pill{
-  padding:5px 10px;min-height:30px;border-radius:8px;font-size:11.5px;font-weight:600;
-  background:var(--card2);border:1px solid var(--border2);color:var(--text-sec);transition:.15s;
+  padding:5px 10px;min-height:30px;border-radius:8px;font-family:var(--font-mono);
+  font-size:11px;font-weight:600;background:var(--card2);border:1px solid var(--border2);
+  color:var(--text-sec);transition:.15s;
 }
 .week-pill:hover{border-color:var(--sky);color:var(--sky)}
 .week-pill.active{background:var(--sky);color:var(--sky-ink);border-color:var(--sky);font-weight:700}
-.week-pill.exam-wk{border-style:dashed;border-color:rgba(251,191,36,.45);color:var(--amber)}
-.week-pill.exam-wk.active{background:var(--amber);color:#0f172a;border-color:var(--amber)}
-.wk-matrix-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:12px}
-.wk-matrix{width:100%;border-collapse:collapse;font-size:11px;min-width:680px}
-.wk-matrix th,.wk-matrix td{padding:6px 5px;border:1px solid var(--border);text-align:center}
-.wk-matrix th{background:var(--card2);color:var(--muted);font-weight:700}
-.wk-matrix td.wk-course{text-align:left;padding:6px 8px;white-space:nowrap}
-.wk-matrix td.wk-on{background:rgba(56,189,248,.18);color:var(--sky);font-weight:700}
-.wk-matrix td.wk-exam{background:rgba(251,191,36,.12);color:var(--amber);font-weight:600}
-.wk-matrix td.wk-clash{background:rgba(251,113,133,.22);color:var(--rose);font-weight:700}
-.clash-banner{
-  background:rgba(251,113,133,.12);border:1.5px solid var(--rose);border-radius:13px;
-  padding:13px 15px;margin-bottom:14px;display:none;
+.week-pill.exam-wk{border-style:dashed}
+.week-matrix-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:12px}
+.week-matrix{width:100%;border-collapse:collapse;font-size:11px;min-width:760px}
+.week-matrix th,.week-matrix td{padding:6px 5px;border:1px solid var(--border);text-align:center}
+.week-matrix th{background:var(--card2);color:var(--muted);font-family:var(--font-mono);font-weight:700}
+.week-matrix td.subj-col{text-align:left;padding:6px 9px;min-width:190px;background:var(--card)}
+.wk-cell-on{background:rgba(56,189,248,.18);color:var(--sky);font-weight:700}
+.wk-cell-clash{background:rgba(251,113,133,.24);color:var(--rose);font-weight:700}
+.tt-grid-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tt-table{width:100%;border-collapse:collapse;min-width:860px;font-size:var(--fs-xs)}
+.tt-table th,.tt-table td{border:1px solid var(--border);padding:8px;vertical-align:top}
+.tt-table th{background:var(--card2);color:var(--text);font-weight:700;text-align:center}
+.tt-slot-lbl{width:110px;background:var(--card2);font-weight:700;color:var(--muted);text-align:center!important}
+.tt-pill{
+  background:var(--card2);border:1px solid var(--border2);border-left:3.5px solid var(--sky);
+  border-radius:8px;padding:6px 8px;margin-bottom:6px;font-size:11px;
 }
-.clash-banner.show{display:block}
-.clash-item{
-  background:var(--card);border:1px solid rgba(251,113,133,.35);border-radius:9px;
-  padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-  font-size:var(--fs-xs);margin-top:7px;
+.tt-pill:last-child{margin-bottom:0}
+@keyframes pulseClash{0%,100%{box-shadow:0 0 0 0 rgba(251,113,133,.45)}50%{box-shadow:0 0 0 4px rgba(251,113,133,.12)}}
+.tt-pill.clash{border-color:var(--rose);border-left-color:var(--rose);background:rgba(251,113,133,.13);animation:pulseClash 1.8s infinite}
+.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+
+/* ==================== TAB 05 (ADMIN): ACCESS CONTROL & COPYRIGHT ==================== */
+.adm-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.adm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;align-items:start}
+.adm-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-height:400px;overflow-y:auto}
+.adm-table{width:100%;border-collapse:collapse;font-size:var(--fs-xs)}
+.adm-table th,.adm-table td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+.adm-table th{position:sticky;top:0;z-index:2;background:var(--card2);color:var(--muted);font-weight:700;text-transform:uppercase;white-space:nowrap}
+.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+@keyframes pulseOnline{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}50%{box-shadow:0 0 0 5px rgba(52,211,153,0)}}
+.dot-online{background:var(--emerald);animation:pulseOnline 1.6s infinite}
+.dot-offline{background:var(--muted)}
+.dot-blocked{background:var(--rose)}
+.block-item{
+  background:var(--card2);border:1px solid rgba(251,113,133,.3);border-radius:10px;
+  padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  font-size:var(--fs-xs);
 }
-.tkb-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-height:430px;overflow-y:auto}
-.tkb-table{width:100%;border-collapse:collapse;font-size:var(--fs-xs)}
-.tkb-table th,.tkb-table td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
-.tkb-table th{position:sticky;top:0;z-index:2;background:var(--card2);color:var(--muted);font-weight:700;text-transform:uppercase;white-space:nowrap}
-.tkb-table tr.row-picked{background:rgba(56,189,248,.08)}
-.tkb-table tr.row-clash{background:rgba(251,113,133,.12)}
-.week-grid-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.week-grid{display:grid;grid-template-columns:74px repeat(7,minmax(135px,1fr));gap:6px;min-width:1020px}
-.wk-head{background:var(--card2);border:1px solid var(--border2);border-radius:9px;padding:7px;text-align:center;font-weight:700;font-size:var(--fs-xs);color:var(--sky)}
-.wk-sess{background:var(--card2);border:1px solid var(--border2);border-radius:9px;padding:8px 6px;font-weight:700;font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center}
-.wk-cell{background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:6px;min-height:82px;display:flex;flex-direction:column;gap:5px}
-.wk-item{
-  background:var(--card);border:1px solid rgba(56,189,248,.4);border-left:3.5px solid var(--sky);
-  border-radius:8px;padding:6px 7px;font-size:11px;line-height:1.35;
+
+/* ==================== COPYRIGHT FOOTER & LOGIN NOTICE ==================== */
+.app-footer{
+  margin-top:auto;padding:12px 20px;border-top:1px solid var(--border);
+  background:var(--surface);display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;font-size:var(--fs-xs);color:var(--muted);
 }
-@keyframes pulseClash{0%,100%{box-shadow:0 0 0 0 rgba(251,113,133,.5)}50%{box-shadow:0 0 0 4px rgba(251,113,133,.2)}}
-.wk-item.is-clash{border-color:var(--rose);border-left-color:var(--rose);background:rgba(251,113,133,.14);animation:pulseClash 1.6s infinite}
-.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.rec-box{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:13px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-card)}
-.rec-list{display:flex;flex-direction:column;gap:7px;max-height:360px;overflow-y:auto;padding-right:3px}
-.rec-item{background:var(--card2);border:1px solid var(--border2);border-radius:10px;padding:9px 10px;font-size:var(--fs-xs);display:flex;flex-direction:column;gap:5px}
+.login-copyright{
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--border);
+  text-align:center;font-size:11.5px;color:var(--muted);line-height:1.5;
+}
+.link-inline{color:var(--sky);font-weight:600;text-decoration:underline;cursor:pointer;font-size:inherit}
 
 /* ==================== MODALS & LOGIN GATE ==================== */
 .modal-overlay{
@@ -506,16 +529,20 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
   background:var(--card);border:1px solid var(--border2);border-radius:18px;
   width:100%;max-width:480px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.42);
 }
-.login-head{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap;
-}
+.login-top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
 .login-theme-btn{
-  display:inline-flex;align-items:center;gap:6px;padding:6px 11px;min-height:34px;border-radius:10px;
-  background:var(--card2);border:1px solid var(--border2);color:var(--text-sec);
-  font-size:var(--fs-xs);font-weight:600;transition:.15s;flex-shrink:0;
+  display:inline-flex;align-items:center;gap:6px;padding:7px 11px;min-height:36px;
+  border-radius:10px;background:var(--card2);border:1px solid var(--border2);
+  font-size:var(--fs-xs);font-weight:600;color:var(--text);flex-shrink:0;transition:.15s;
 }
 .login-theme-btn:hover{border-color:var(--sky);color:var(--sky)}
 .login-theme-btn svg{width:15px;height:15px;flex-shrink:0}
+
+.admin-login-box{
+  background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.35);
+  border-radius:11px;padding:11px;margin-bottom:11px;display:none;
+}
+.admin-login-box.show{display:block}
 
 .toast-box{
   position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
@@ -528,11 +555,11 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
 
 /* ==================== RESPONSIVE BREAKPOINTS ==================== */
 @media(max-width:1180px){
-  .ov-grid,.roadmap-layout,.sim-grid,.elec-grid,.adv-workspace,.audit-grid,.rec-grid{grid-template-columns:1fr}
+  .ov-grid,.roadmap-layout,.sim-grid,.elec-grid,.adv-workspace,.audit-grid,.rec-grid,.adm-grid{grid-template-columns:1fr}
   .pdf-filter-grid{grid-template-columns:repeat(3,1fr)}
   .inspector{position:static;max-height:none}
   .block-strip{grid-template-columns:repeat(3,1fr)}
-  .sim-kpi,.adv-kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .sim-kpi,.adv-kpi-grid,.adm-kpi-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:960px){
   .left-rail{display:none}
@@ -542,6 +569,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
   body.mobile-menu-open .sidebar-backdrop{display:block}
   .main-wrap,body.menu-collapsed .main-wrap{margin-left:0!important}
   .content{padding:14px}
+  .app-footer{padding:12px 14px}
   .custom-layout{grid-template-columns:1fr}
   .pdf-filter-grid{grid-template-columns:repeat(2,1fr)}
   input,select,textarea{font-size:16px!important}
@@ -549,7 +577,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
 }
 @media(max-width:640px){
   .block-strip{grid-template-columns:repeat(2,1fr)}
-  .form-row,.sim-kpi,.adv-kpi-grid,.pdf-filter-grid{grid-template-columns:1fr}
+  .form-row,.sim-kpi,.adv-kpi-grid,.adm-kpi-grid,.pdf-filter-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -558,9 +586,9 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
 <!-- ==================== LOGIN GATE (@eiu.edu.vn ONLY) ==================== -->
 <div id="loginOverlay" class="login-overlay open">
   <div class="login-card">
-    <div class="login-head">
+    <div class="login-top-row">
       <div style="display:flex;align-items:center;gap:12px">
-        <div class="brand-icon mono" style="font-size:13px;font-weight:700">EIU</div>
+        <div class="brand-mark">NUR</div>
         <div>
           <div class="brand-title-row">
             <h1 style="font-size:var(--fs-xl);font-weight:700;color:var(--text)">EIU NurPath</h1>
@@ -569,13 +597,10 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
           <p style="font-size:var(--fs-xs);color:var(--muted)">Điều dưỡng EIU (7720301) • QĐ 221/QĐ-ĐHQTMĐ</p>
         </div>
       </div>
-      <button type="button" id="loginThemeToggle" class="login-theme-btn" title="Chuyển đổi nền Sáng / Tối">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <span>Chế độ sáng</span>
-      </button>
+      <button type="button" id="loginThemeToggle" class="login-theme-btn" title="Đổi nền Sáng / Tối"></button>
     </div>
     <p style="font-size:var(--fs-sm);color:var(--text-sec);margin-bottom:14px">
-      Hệ thống chỉ cho phép đăng nhập bằng tài khoản nội bộ có đuôi miền <strong style="color:var(--sky)">@eiu.edu.vn</strong>. Dữ liệu lộ trình và danh sách cố vấn được lưu tách biệt theo từng tài khoản.
+      Hệ thống chỉ cho phép đăng nhập bằng tài khoản nội bộ có đuôi miền <strong style="color:var(--sky)">@eiu.edu.vn</strong>. Dữ liệu lộ trình được lưu tách biệt theo từng tài khoản.
     </p>
     <div id="loginErr" class="inline-err"></div>
     <form id="loginForm">
@@ -594,12 +619,20 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
           <input id="loginMssv" class="input" type="text" placeholder="2677203018">
         </div>
       </div>
-      <div class="form-group">
+      <div class="form-group" id="loginRoleGroup">
         <label class="form-lbl" for="loginRole">Vai trò</label>
         <select id="loginRole" class="input">
           <option value="student">Sinh viên</option>
           <option value="advisor">Cố vấn / Giảng viên</option>
         </select>
+      </div>
+      <div id="adminLoginBox" class="admin-login-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <span style="font-size:var(--fs-xs);font-weight:700;color:var(--rose)">Xác thực Quản trị viên (Chỉ chủ sở hữu)</span>
+          <button type="button" id="btnCancelAdminMode" class="btn btn-xs btn-secondary">Hủy Admin</button>
+        </div>
+        <label class="form-lbl" for="loginAdminPass">Mật khẩu Quản trị (Admin) *</label>
+        <input id="loginAdminPass" class="input" type="password" placeholder="Nhập mật khẩu quản trị viên...">
       </div>
       <button type="submit" class="btn btn-primary btn-block">Đăng nhập vào EIU NurPath 2026</button>
     </form>
@@ -609,23 +642,28 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
         <button type="button" id="btnDemoSv" class="btn btn-secondary btn-sm btn-block" style="justify-content:flex-start">SV Mẫu: linh.nguyen.sns26@eiu.edu.vn</button>
         <button type="button" id="btnDemoAdvisor" class="btn btn-teal btn-sm btn-block" style="justify-content:flex-start">Cố vấn / GV: co.van@eiu.edu.vn</button>
       </div>
+      <div style="margin-top:10px;text-align:center">
+        <button type="button" id="btnEnterAdminMode" class="link-inline" style="font-size:var(--fs-xs);color:var(--muted)">Đăng nhập Quản trị viên (Admin)</button>
+      </div>
     </div>
+    <div id="loginCopyrightBar" class="login-copyright"></div>
   </div>
 </div>
 
 <!-- ==================== APP SHELL ==================== -->
-<div id="appShell" class="app-shell">
+<div class="app-shell" id="appShell">
   <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
   <!-- Fixed Slim Left-Edge Rail when Sidebar is Collapsed on Desktop -->
   <div class="left-rail" id="leftRail">
     <button class="rail-btn" id="btnRailExpand" title="Mở Menu trái">☰</button>
-    <button class="rail-btn active mono" style="font-size:12px;font-weight:700" data-tab="overview" title="01. Tổng quan">01</button>
-    <button class="rail-btn mono" style="font-size:12px;font-weight:700" data-tab="standard" title="02. Lộ trình chuẩn (186 TC)">02</button>
-    <button class="rail-btn mono" style="font-size:12px;font-weight:700" data-tab="custom" title="03. Tự thiết kế lộ trình">03</button>
-    <button class="rail-btn mono" style="font-size:12px;font-weight:700" data-tab="simulator" title="04. Mô phỏng trễ tiến độ">04</button>
+    <button class="rail-btn active mono" data-tab="overview" title="01. Tổng quan">01</button>
+    <button class="rail-btn mono" data-tab="standard" title="02. Lộ trình chuẩn (186 TC)">02</button>
+    <button class="rail-btn mono" data-tab="custom" title="03. Tự thiết kế lộ trình">03</button>
+    <button class="rail-btn mono" data-tab="simulator" title="04. Mô phỏng trễ tiến độ">04</button>
     <button class="rail-btn mono" id="railStudentPdfBtn" style="display:none;font-size:12px;font-weight:700;color:var(--sky);border-color:rgba(56,189,248,.4)" data-tab="studentPdf" title="05. TKB dự kiến">05</button>
     <button class="rail-btn mono" id="railAdvisorBtn" style="display:none;font-size:12px;font-weight:700;color:var(--teal);border-color:rgba(45,212,191,.4)" data-tab="advisor" title="05. Cố vấn / Giảng viên">05</button>
+    <button class="rail-btn mono" id="railAdminBtn" style="display:none;font-size:12px;font-weight:700;color:var(--rose);border-color:rgba(251,113,133,.45)" data-tab="admin" title="05. Quản trị hệ thống (Admin)">AD</button>
     <button class="rail-btn" id="btnRailTheme" style="margin-top:auto;font-size:11px;font-weight:700" title="Đổi giao diện Sáng / Tối">Sáng</button>
     <button class="rail-btn" id="btnRailAccount" title="Hồ sơ tài khoản @eiu.edu.vn">
       <span class="avatar" id="railAvatar" style="width:28px;height:28px;font-size:11px">SV</span>
@@ -636,7 +674,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
   <aside id="sidebar" class="sidebar">
     <div class="brand">
       <div class="brand-left">
-        <div class="brand-icon mono" style="font-size:12px;font-weight:700">EIU</div>
+        <div class="brand-mark">NUR</div>
         <div style="min-width:0">
           <div class="brand-title-row">
             <span class="brand-title">EIU NurPath</span>
@@ -656,6 +694,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
       <button class="nav-btn" data-tab="simulator"><span>04. Mô phỏng trễ</span></button>
       <button class="nav-btn student-nav" id="navStudentPdfBtn" data-tab="studentPdf" style="display:none"><span>05. TKB dự kiến</span><span class="nav-badge">SV</span></button>
       <button class="nav-btn advisor-nav" id="navAdvisorBtn" data-tab="advisor" style="display:none"><span>05. Cố vấn / GV</span><span class="nav-badge">GV</span></button>
+      <button class="nav-btn admin-nav" id="navAdminBtn" data-tab="admin" style="display:none"><span>05. Quản trị (Admin)</span><span class="nav-badge">ADM</span></button>
     </nav>
 
     <div class="sidebar-footer">
@@ -683,7 +722,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
     </div>
   </aside>
 
-  <!-- Main Workspace (No Desktop Topbar) -->
+  <!-- Main Workspace -->
   <div class="main-wrap">
     <!-- Mobile Compact Drawer Bar (<= 960px only) -->
     <div class="mobile-bar">
@@ -821,9 +860,8 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
         <div id="simBody"></div>
       </section>
 
-      <!-- ==================== TAB 05: CỐ VẤN / GIẢNG VIÊN ==================== -->
+      <!-- ==================== TAB 05 (ADVISOR): CỐ VẤN / GIẢNG VIÊN ==================== -->
       <section id="advisor" class="tab-view">
-        <!-- Panel A: Nhập mã & Tra cứu Sinh viên -->
         <div class="card" style="margin-bottom:14px">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
             <div>
@@ -846,10 +884,8 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
           </div>
         </div>
 
-        <!-- Panel B KPIs -->
         <div class="adv-kpi-grid" id="advKpiGrid"></div>
 
-        <!-- Panel B (Roster) + Panel C (Student Audit Dashboard) -->
         <div class="adv-workspace">
           <div class="card">
             <div style="font-weight:700;font-size:var(--fs-md);color:var(--text);margin-bottom:8px">Danh sách Sinh viên đang theo dõi</div>
@@ -867,53 +903,54 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
         </div>
       </section>
 
-      <!-- ==================== TAB 05 (SV): TKB DỰ KIẾN ==================== -->
+      <!-- ==================== TAB 05 (STUDENT): TKB DỰ KIẾN ==================== -->
       <section id="studentPdf" class="tab-view">
-        <!-- Upload & Extraction Card -->
         <div class="card" style="margin-bottom:14px">
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
             <div>
               <h2 style="font-size:var(--fs-lg);font-weight:700;color:var(--sky)">05. TKB dự kiến</h2>
-              <p style="font-size:var(--fs-xs);color:var(--muted)">Tải lên file Thời khóa biểu <strong class="mono">.pdf</strong> để tự động trích xuất Mã môn, Tên môn, Ngày học, Giờ học, Địa điểm học, Khoảng thời gian học, cảnh báo trùng lịch và gợi ý môn đủ điều kiện.</p>
+              <p style="font-size:var(--fs-xs);color:var(--muted)">Tải tệp Thời khóa biểu / Danh sách lớp mở (<code class="mono" style="color:var(--sky)">.pdf</code>) để lọc mã môn, tên môn, ngày học, giờ học, địa điểm, khoảng thời gian học; phát hiện trùng lịch và gợi ý môn phù hợp tiến độ.</p>
             </div>
-            <span class="badge b-sky" id="pdfSummaryBadge">0 lớp đã nạp</span>
+            <div style="display:flex;flex-wrap:wrap;gap:7px">
+              <button id="btnDownloadSamplePdf" class="btn btn-secondary btn-sm">Tải file TKB mẫu (.pdf)</button>
+              <button id="btnClearPdfData" class="btn btn-rose btn-sm">Xóa danh sách</button>
+            </div>
           </div>
 
           <div id="pdfDropzone" class="pdf-dropzone">
-            <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" style="display:none">
-            <div style="font-weight:700;font-size:var(--fs-sm);color:var(--text)">Kéo thả file Thời khóa biểu (.pdf) vào đây hoặc bấm để chọn file</div>
-            <div style="font-size:var(--fs-xs);color:var(--muted);margin-top:4px" id="pdfUploadStatus">Hỗ trợ PDF dạng bảng/văn bản chuẩn EIU (xử lý trực tiếp trên trình duyệt, không gửi dữ liệu ra ngoài).</div>
+            <input id="pdfFileInput" type="file" accept=".pdf,application/pdf" style="display:none">
+            <div style="font-weight:700;font-size:var(--fs-md);color:var(--text)">Chọn hoặc kéo thả file Thời khóa biểu (.pdf) vào đây</div>
+            <div style="font-size:var(--fs-xs);color:var(--muted);margin-top:4px" id="pdfFileStatus">Hỗ trợ trích xuất tự động Mã môn, Tên môn, Ngày học, Giờ học, Địa điểm và Khoảng thời gian học (Tuần/Ngày) từ bảng PDF của EIU.</div>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:11px">
-            <button id="btnPdfDownloadSample" class="btn btn-teal btn-sm">Tải file TKB mẫu (.pdf)</button>
-            <button id="btnPdfAddManual" class="btn btn-secondary btn-sm">+ Thêm lớp thủ công</button>
-            <button id="btnPdfClear" class="btn btn-rose btn-sm">Xóa dữ liệu TKB</button>
-          </div>
-
-          <details style="margin-top:10px" class="card-elev">
-            <summary style="cursor:pointer;font-size:var(--fs-xs);font-weight:700;color:var(--text-sec)">Dán văn bản TKB thủ công (dùng khi PDF là ảnh scan hoặc copy từ cổng đào tạo)</summary>
-            <div style="margin-top:8px;display:flex;flex-direction:column;gap:7px">
-              <textarea id="pdfPasteText" class="input mono" placeholder="Mỗi dòng 1 lớp, VD: NUR 313 | Lý thuyết CSSK bệnh người lớn I | Thứ 2 | 07:30 - 09:30 | B1.204 | Tuần 1–10 (07/09 – 15/11/2026)"></textarea>
-              <div><button id="btnPdfParsePaste" class="btn btn-primary btn-sm">Trích xuất từ văn bản đã dán</button></div>
+          <details style="margin-top:10px">
+            <summary style="cursor:pointer;font-size:var(--fs-xs);font-weight:700;color:var(--muted)">Dán văn bản thời khóa biểu thủ công (dự phòng khi file PDF là ảnh scan)</summary>
+            <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+              <textarea id="pdfManualText" class="input mono" placeholder="VD: NUR 330 | Lý thuyết chăm sóc sức khỏe trẻ em | Thứ 2 | 07:30-10:30 | B8-302 | Tuần 1-10 (07/09 - 15/11/2026)"></textarea>
+              <div style="display:flex;justify-content:flex-end">
+                <button id="btnParseManualText" class="btn btn-primary btn-sm">Trích xuất từ văn bản</button>
+              </div>
             </div>
           </details>
+
+          <div id="pdfClashBanner"></div>
         </div>
 
-        <!-- Real-Time Clash Warning Banner -->
-        <div id="pdfClashBanner" class="clash-banner"></div>
-
-        <!-- 6-Field Filter Bar + Parsed Table (Giờ học & Khoảng thời gian học) -->
+        <!-- Panel 2: Filters & Extracted Table -->
         <div class="card" style="margin-bottom:14px">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-            <h3 style="font-size:var(--fs-md);font-weight:700;color:var(--text)">Bộ lọc & Danh sách lớp học trích xuất</h3>
-            <span style="font-size:var(--fs-xs);color:var(--muted)" id="pdfFilterCount"></span>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <div style="font-weight:700;font-size:var(--fs-md);color:var(--text)" id="pdfListTitle">Bộ lọc & Danh sách lớp học trích xuất (0 lớp)</div>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center">
+              <select id="pdfTargetSemSel" class="select-sm"></select>
+              <button id="btnPdfAutoPick" class="btn btn-teal btn-sm">Tự động xếp lịch gợi ý không trùng (≤ 18 TC)</button>
+              <button id="btnPdfPushCustom" class="btn btn-primary btn-sm">Đưa các môn đã chọn vào Mục 03</button>
+            </div>
           </div>
 
           <div class="pdf-filter-grid">
-            <input id="pdfFSearch" class="input" type="text" placeholder="Mã MH / Tên môn / Nhóm...">
+            <input id="pdfFSearch" class="input" type="text" placeholder="Lọc mã môn, tên môn...">
             <select id="pdfFDay" class="select-sm">
-              <option value="all">Mọi ngày học</option>
+              <option value="all">Tất cả ngày học</option>
               <option value="Thứ 2">Thứ 2</option>
               <option value="Thứ 3">Thứ 3</option>
               <option value="Thứ 4">Thứ 4</option>
@@ -924,34 +961,32 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
             </select>
             <select id="pdfFSession" class="select-sm">
               <option value="all">Tất cả giờ học</option>
-              <option value="morning">Sáng (07:30-11:30)</option>
+              <option value="morning">Sáng (07:30–11:30)</option>
               <option value="afternoon">Chiều (12:30-16:30)</option>
               <option value="evening">Tối (sau 17:30)</option>
             </select>
             <select id="pdfFRoom" class="select-sm"><option value="all">Mọi địa điểm học</option></select>
             <select id="pdfFPeriod" class="select-sm"><option value="all">Mọi khoảng thời gian học</option></select>
             <select id="pdfFStatus" class="select-sm">
-              <option value="all">Mọi trạng thái điều kiện</option>
-              <option value="eligible">Đủ điều kiện</option>
-              <option value="ielts">Thiếu IELTS</option>
-              <option value="prereq">Thiếu tiên quyết</option>
-              <option value="passed">Đã đạt</option>
+              <option value="all">Tất cả điều kiện</option>
+              <option value="eligible">Đủ điều kiện học</option>
+              <option value="blocked">Chưa đủ điều kiện / Đã đạt</option>
+              <option value="picked">Đã chọn vào TKB</option>
             </select>
           </div>
 
-          <div class="tkb-table-wrap">
-            <table class="tkb-table">
+          <div class="sim-table-wrap" style="margin-top:12px">
+            <table class="sim-table">
               <thead>
                 <tr>
-                  <th style="width:74px">Chọn</th>
-                  <th>Mã MH / Nhóm</th>
+                  <th style="width:42px">Chọn</th>
+                  <th>Mã môn</th>
                   <th>Tên môn học</th>
                   <th>Ngày học</th>
                   <th>Giờ học</th>
-                  <th>Địa điểm học</th>
+                  <th>Địa điểm</th>
                   <th>Khoảng thời gian học</th>
-                  <th>Điều kiện</th>
-                  <th style="width:52px">Xóa</th>
+                  <th>Điều kiện & Trạng thái</th>
                 </tr>
               </thead>
               <tbody id="pdfTableBody"></tbody>
@@ -959,42 +994,157 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
           </div>
         </div>
 
-        <!-- Weekly Timetable Grid (Full Weeks in Registration Period) -->
+        <!-- Panel 3: Weekly Visual Timetable Grid (All Weeks of Registration Period) -->
         <div class="card" style="margin-bottom:14px">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-            <div>
-              <h3 style="font-size:var(--fs-md);font-weight:700;color:var(--text)">Lưới Thời khóa biểu theo Tuần đăng ký</h3>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:5px" id="pdfPickedStats"></div>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center">
-              <select id="pdfTargetSemSel" class="select-sm"></select>
-              <button id="btnPdfPushToCustom" class="btn btn-primary btn-sm">Đưa các môn đã chọn vào Mục 03</button>
-            </div>
+            <h3 style="font-size:var(--fs-md);font-weight:700;color:var(--text)" id="pdfGridTitle">Lưới Thời khóa biểu dự kiến (0 môn đã chọn • 0 TC)</h3>
+            <span style="font-size:var(--fs-xs);color:var(--muted)" id="pdfTermWeeksNote">Hiển thị đầy đủ 12 tuần trong thời gian đăng ký học kỳ</span>
           </div>
-
-          <!-- Full Weeks Selector Bar (Tuần 1 -> Tuần 12 / 10) -->
           <div class="week-bar" id="pdfWeekBar"></div>
-
-          <!-- Full Weeks Matrix Overview -->
-          <div class="wk-matrix-wrap" id="pdfWeekMatrix"></div>
-
-          <!-- 7-Day Grid for Selected Week / All Weeks -->
-          <div class="week-grid-wrap">
-            <div class="week-grid" id="pdfWeekGrid"></div>
-          </div>
+          <div class="week-matrix-wrap" id="pdfWeekMatrix"></div>
+          <div class="tt-grid-wrap" id="pdfWeeklyGrid"></div>
         </div>
 
-        <!-- Smart Course Recommendations (3 Panels) -->
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
-          <div>
-            <h3 style="font-size:var(--fs-lg);font-weight:700;color:var(--teal)">Gợi ý có thể học những môn nào</h3>
-            <p style="font-size:var(--fs-xs);color:var(--muted)" id="pdfRecContext"></p>
-          </div>
-          <button id="btnPdfAutoPick" class="btn btn-teal btn-sm">Tự động xếp lịch gợi ý không trùng (≤ 18 TC)</button>
-        </div>
+        <!-- Panel 4: Smart Course Recommendations -->
         <div class="rec-grid" id="pdfRecGrid"></div>
       </section>
+
+      <!-- ==================== TAB 05 (ADMIN): QUẢN TRỊ & BẢN QUYỀN ==================== -->
+      <section id="admin" class="tab-view">
+        <div class="card" style="margin-bottom:14px">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+            <div>
+              <h2 style="font-size:var(--fs-lg);font-weight:700;color:var(--rose)">05. Bảng điều khiển Quản trị viên (Admin)</h2>
+              <p style="font-size:var(--fs-xs);color:var(--muted)">Theo dõi phiên đang truy cập theo thời gian thực, xem lịch sử ra/vào, chặn tài khoản lạ và quản lý thông tin bản quyền của bạn.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:7px">
+              <button id="btnAdmRefresh" class="btn btn-secondary btn-sm">Làm mới ngay</button>
+              <button id="btnAdmExportLogs" class="btn btn-teal btn-sm">Xuất nhật ký CSV</button>
+              <button id="btnAdmClearLogs" class="btn btn-rose btn-sm">Xóa lịch sử đã thoát</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin KPI Strip -->
+        <div class="adm-kpi-grid" id="admKpiGrid"></div>
+
+        <!-- Live Access & History Table -->
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+            <div>
+              <h3 style="font-size:var(--fs-md);font-weight:700;color:var(--text)">Quản lý lượt truy cập & Phiên hoạt động</h3>
+              <p style="font-size:var(--fs-xs);color:var(--muted)">Tự động cập nhật mỗi 5 giây • Có thể ngắt phiên đang truy cập hoặc chặn vĩnh viễn tài khoản lạ ngay trên bảng.</p>
+            </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
+              <input id="admLogSearch" class="input" style="max-width:220px" type="text" placeholder="Tìm email, tên, MSSV...">
+              <select id="admLogFilter" class="select-sm">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="online">Đang truy cập (Online)</option>
+                <option value="offline">Đã đăng xuất</option>
+                <option value="blocked">Bị chặn / Sai mật khẩu</option>
+              </select>
+            </div>
+          </div>
+          <div class="adm-table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>Trạng thái</th>
+                  <th>Tài khoản & Vai trò</th>
+                  <th>Thời gian vào</th>
+                  <th>Hoạt động cuối / Thời lượng</th>
+                  <th>Thiết bị</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="admLogBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Blocklist + Security & Copyright Settings -->
+        <div class="adm-grid">
+          <div class="card">
+            <h3 style="font-size:var(--fs-md);font-weight:700;color:var(--rose);margin-bottom:4px">Chặn tài khoản lạ & Kiểm soát truy cập</h3>
+            <p style="font-size:var(--fs-xs);color:var(--muted);margin-bottom:10px">Tài khoản nằm trong danh sách chặn sẽ bị từ chối đăng nhập ngay lập tức và bị ngắt phiên nếu đang mở trên trình duyệt.</p>
+            <form id="admBlockForm" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
+              <input id="admBlockEmail" class="input" type="text" placeholder="Nhập email hoặc từ khóa cần chặn (VD: nguoila@eiu.edu.vn)">
+              <div style="display:flex;gap:7px">
+                <input id="admBlockReason" class="input" type="text" placeholder="Lý do chặn (VD: Tài khoản lạ không thuộc lớp)">
+                <button type="submit" class="btn btn-rose btn-sm">Chặn ngay</button>
+              </div>
+            </form>
+            <div id="admBlockList" style="display:flex;flex-direction:column;gap:7px;max-height:220px;overflow-y:auto"></div>
+
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+              <label class="check-lbl" style="width:100%;justify-content:space-between;margin-bottom:8px">
+                <span>Bật chế độ Danh sách trắng (Chỉ cho phép email được duyệt)</span>
+                <input type="checkbox" id="chkAdmAllowlist">
+              </label>
+              <textarea id="admAllowlistInput" class="input mono" placeholder="Mỗi dòng 1 email @eiu.edu.vn được phép truy cập (Admin luôn được phép)..."></textarea>
+              <button type="button" id="btnAdmSaveAllowlist" class="btn btn-secondary btn-sm" style="margin-top:7px">Lưu danh sách trắng</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card">
+              <h3 style="font-size:var(--fs-md);font-weight:700;color:var(--sky);margin-bottom:4px">Quản lý Bản quyền của tôi</h3>
+              <p style="font-size:var(--fs-xs);color:var(--muted);margin-bottom:10px">Thông tin bản quyền hiển thị ở màn hình đăng nhập, chân trang ứng dụng, hộp thoại Chứng nhận bản quyền và tệp CSV xuất ra.</p>
+              <form id="admCopyrightForm">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-lbl">Chủ sở hữu bản quyền *</label>
+                    <input id="cpOwnerInput" class="input" type="text" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-lbl">Năm bản quyền</label>
+                    <input id="cpYearInput" class="input mono" type="text" placeholder="2026">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-lbl">Đơn vị / Khoa / Nhóm tác giả</label>
+                  <input id="cpOrgInput" class="input" type="text">
+                </div>
+                <div class="form-group">
+                  <label class="form-lbl">Tuyên bố bản quyền</label>
+                  <input id="cpNoticeInput" class="input" type="text">
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Lưu thông tin bản quyền</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3 style="font-size:var(--fs-md);font-weight:700;color:var(--amber);margin-bottom:4px">Bảo mật tài khoản Admin cá nhân</h3>
+              <p style="font-size:var(--fs-xs);color:var(--muted);margin-bottom:10px">Chỉ email Admin này kết hợp mật khẩu riêng mới có quyền mở Bảng điều khiển Quản trị.</p>
+              <div id="admCredErr" class="inline-err"></div>
+              <form id="admCredForm">
+                <div class="form-group">
+                  <label class="form-lbl">Email Admin duy nhất (@eiu.edu.vn)</label>
+                  <input id="admCfgEmail" class="input" type="email" required>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-lbl">Mật khẩu hiện tại *</label>
+                    <input id="admCfgCurPass" class="input" type="password" placeholder="Nhập mật khẩu hiện tại" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-lbl">Mật khẩu mới (để trống nếu giữ nguyên)</label>
+                    <input id="admCfgNewPass" class="input" type="password" placeholder="Tối thiểu 6 ký tự">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-amber btn-sm">Cập nhật bảo mật Admin</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <!-- Persistent Copyright Footer -->
+    <footer class="app-footer" id="appFooter">
+      <div id="footerCopyrightText"></div>
+      <button type="button" id="btnOpenCopyright" class="btn btn-secondary btn-xs">Thông tin bản quyền</button>
+    </footer>
   </div>
 </div>
 
@@ -1181,6 +1331,19 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
   </div>
 </div>
 
+<div id="copyrightModal" class="modal-overlay">
+  <div class="modal-box" style="max-width:480px">
+    <div class="modal-head">
+      <h3 class="modal-title">Thông tin Bản quyền & Quyền sở hữu</h3>
+      <button class="btn btn-secondary btn-sm" data-close="copyrightModal">✕</button>
+    </div>
+    <div id="copyrightModalBody" style="display:flex;flex-direction:column;gap:10px;font-size:var(--fs-sm);color:var(--text-sec)"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:14px">
+      <button class="btn btn-primary btn-sm" data-close="copyrightModal">Đóng</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (() => {
   'use strict';
@@ -1188,7 +1351,17 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
   const STORAGE_KEY = 'eiu_nurpath_2026_v6';
   const SESSION_KEY = 'eiu_nurpath_2026_session';
   const THEME_KEY = 'eiu_nurpath_theme';
+  const ADMIN_CFG_KEY = 'eiu_nurpath_admin_cfg_v1';
+  const ACCESS_LOG_KEY = 'eiu_nurpath_access_logs_v1';
+  const BLOCKLIST_KEY = 'eiu_nurpath_blocklist_v1';
+  const COPYRIGHT_KEY = 'eiu_nurpath_copyright_v1';
+  const FORCE_KICK_KEY = 'eiu_nurpath_force_kick_v1';
   const EIU_EMAIL_RE = /^[a-zA-Z0-9._%+-]+@eiu\.edu\.vn$/i;
+  const TAB_SESSION_ID = 'sess_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
 
   const DEFAULT_SEMESTERS_16 = [
     {id:1,y:1,yearLabel:'Năm 1',label:'HK 1.1',weeks:'10+2w',max:18,isSummer:false,isCustom:false},
@@ -1336,6 +1509,16 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
     ]}
   ];
 
+  const SAMPLE_TKB_ROWS = [
+    { code:'NUR 330', name:'Lý thuyết chăm sóc sức khỏe trẻ em', credits:3, day:'Thứ 2', time:'07:30-10:30', room:'B8-302', period:'Tuần 1-10 (07/09 - 15/11/2026)', wStart:1, wEnd:10 },
+    { code:'NUR 350', name:'Chăm sóc sức khỏe người cao tuổi', credits:2, day:'Thứ 3', time:'08:00-10:00', room:'B8-204', period:'Tuần 1-10 (08/09 - 16/11/2026)', wStart:1, wEnd:10 },
+    { code:'NUR 323', name:'Thực hành chăm sóc sức khỏe bệnh người lớn I', credits:4, day:'Thứ 4', time:'07:30-11:30', room:'BV Đa khoa Bình Dương', period:'Tuần 1-10 (09/09 - 17/11/2026)', wStart:1, wEnd:10 },
+    { code:'NUR 324', name:'Thực hành chăm sóc sức khỏe bệnh người lớn II', credits:4, day:'Thứ 5', time:'12:30-16:30', room:'BV Đa khoa Bình Dương', period:'Tuần 1-10 (10/09 - 18/11/2026)', wStart:1, wEnd:10 },
+    { code:'NUR 340', name:'Lý thuyết chăm sóc sức khỏe điều dưỡng bà mẹ và trẻ', credits:3, day:'Thứ 2', time:'09:00-11:30', room:'B8-105', period:'Tuần 1-10 (07/09 - 15/11/2026)', wStart:1, wEnd:10 },
+    { code:'BSC 313', name:'Y học cổ truyền', credits:2, day:'Thứ 6', time:'12:30-14:30', room:'B5-201', period:'Tuần 1-10 (11/09 - 19/11/2026)', wStart:1, wEnd:10 },
+    { code:'NUR 331', name:'Thực hành chăm sóc sức khỏe trẻ em', credits:4, day:'Thứ 7', time:'07:30-11:30', room:'BV Nhi Đồng', period:'Tuần 6-10 (12/10 - 20/11/2026)', wStart:6, wEnd:10 }
+  ];
+
   let state = {
     theme: 'dark',
     user: null,
@@ -1352,7 +1535,6 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
     isDirty: false,
     savedProfilePlan: { courses: [], semesters: [], ielts: '5.5', savedAt: null },
     ovSearch: '',
-    simUseStandardFallback: false,
     simScenario: 'course',
     simCourseCode: '',
     simDelayTerms: 1,
@@ -1368,24 +1550,273 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
     pdfClasses: [],
     pdfFSearch: '', pdfFDay: 'all', pdfFSession: 'all', pdfFRoom: 'all', pdfFPeriod: 'all', pdfFStatus: 'all',
     pdfTargetSem: 1,
-    pdfSelectedWeek: 'all'
+    pdfSelectedWeek: 'all',
+    // Admin Access & Copyright State
+    adminLoginMode: false,
+    admLogSearch: '',
+    admLogFilter: 'all'
   };
 
   let dragCode = null;
   let dragSource = null;
   let toastTimer = null;
+  let heartbeatTimer = null;
 
-  // ==================== HELPERS & THEME ====================
+  // ==================== HELPERS, HASH, ADMIN & COPYRIGHT STORAGE ====================
   const $ = id => document.getElementById(id);
   const clone = o => JSON.parse(JSON.stringify(o));
   const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+  function hashSecret(str) {
+    let h = 2166136261;
+    const s = 'EIU_NUR26_SALT::' + String(str || '');
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return 'h_' + (h >>> 0).toString(16);
+  }
+
+  function getAdminConfig() {
+    const def = {
+      email: 'admin@eiu.edu.vn',
+      passHash: hashSecret('EIU2026@Admin'),
+      strictAllowlist: false,
+      allowlist: []
+    };
+    try {
+      const raw = localStorage.getItem(ADMIN_CFG_KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        return {
+          email: (d.email || def.email).toLowerCase(),
+          passHash: d.passHash || def.passHash,
+          strictAllowlist: !!d.strictAllowlist,
+          allowlist: Array.isArray(d.allowlist) ? d.allowlist : []
+        };
+      }
+    } catch {}
+    return def;
+  }
+
+  function saveAdminConfig(cfg) {
+    try { localStorage.setItem(ADMIN_CFG_KEY, JSON.stringify(cfg)); } catch {}
+  }
+
+  function getCopyrightConfig() {
+    const def = {
+      owner: 'Chủ sở hữu hệ thống EIU NurPath',
+      org: 'Ngành Điều dưỡng • Trường Đại học Quốc tế Miền Đông (EIU)',
+      year: '2026',
+      notice: 'Bảo lưu mọi quyền. Nghiêm cấm sao chép, chỉnh sửa hoặc phân phối khi chưa có sự cho phép của tác giả.'
+    };
+    try {
+      const raw = localStorage.getItem(COPYRIGHT_KEY);
+      if (raw) return { ...def, ...JSON.parse(raw) };
+    } catch {}
+    return def;
+  }
+
+  function saveCopyrightConfig(cp) {
+    try { localStorage.setItem(COPYRIGHT_KEY, JSON.stringify(cp)); } catch {}
+  }
+
+  function getBlocklist() {
+    try {
+      const raw = localStorage.getItem(BLOCKLIST_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch { return []; }
+  }
+
+  function saveBlocklist(arr) {
+    try { localStorage.setItem(BLOCKLIST_KEY, JSON.stringify(arr)); } catch {}
+  }
+
+  function getAccessLogs() {
+    try {
+      const raw = localStorage.getItem(ACCESS_LOG_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch { return []; }
+  }
+
+  function saveAccessLogs(arr) {
+    try { localStorage.setItem(ACCESS_LOG_KEY, JSON.stringify(arr.slice(0, 300))); } catch {}
+  }
+
+  function getDeviceLabel() {
+    const ua = navigator.userAgent || '';
+    const isMob = /Mobile|Android|iPhone|iPad/i.test(ua);
+    const br = /Edg/i.test(ua) ? 'Edge' : (/Chrome/i.test(ua) ? 'Chrome' : (/Firefox/i.test(ua) ? 'Firefox' : (/Safari/i.test(ua) ? 'Safari' : 'Trình duyệt')));
+    return `${isMob ? 'Di động' : 'Máy tính'} • ${br}`;
+  }
+
+  function fmtDateTime(ts) {
+    if (!ts) return '—';
+    return new Date(ts).toLocaleString('vi-VN', { hour12: false });
+  }
+
+  function fmtDuration(startMs, endMs) {
+    const sec = Math.max(0, Math.floor(((endMs || Date.now()) - startMs) / 1000));
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    if (h > 0) return `${h}g ${m}p`;
+    if (m > 0) return `${m}p ${s}s`;
+    return `${s}s`;
+  }
+
+  function checkEmailBlocked(email) {
+    const em = String(email || '').trim().toLowerCase();
+    const adm = getAdminConfig();
+    if (em === adm.email.toLowerCase()) return null;
+    const bl = getBlocklist();
+    const hit = bl.find(b => {
+      const p = (b.pattern || '').trim().toLowerCase();
+      return p && (em === p || em.includes(p));
+    });
+    if (hit) return hit.reason || 'Tài khoản nằm trong danh sách bị Quản trị viên chặn.';
+    if (adm.strictAllowlist) {
+      const allowed = adm.allowlist.map(x => x.trim().toLowerCase()).filter(Boolean);
+      if (!allowed.includes(em)) return 'Hệ thống đang bật chế độ Danh sách trắng — tài khoản chưa được Quản trị viên phê duyệt.';
+    }
+    return null;
+  }
+
+  function recordBlockedAttempt(email, role, reason) {
+    const logs = getAccessLogs();
+    logs.unshift({
+      id: 'blk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+      email: (email || '(trống)').toLowerCase(),
+      name: 'Nỗ lực bị chặn',
+      mssv: '',
+      role: role || 'student',
+      loginAt: Date.now(),
+      lastSeen: Date.now(),
+      logoutAt: Date.now(),
+      status: 'blocked',
+      device: getDeviceLabel(),
+      reason: reason || 'Truy cập trái phép'
+    });
+    saveAccessLogs(logs);
+  }
+
+  function startSessionTracking() {
+    if (!state.user) return;
+    const logs = getAccessLogs();
+    const now = Date.now();
+    const existing = logs.find(x => x.id === TAB_SESSION_ID);
+    if (existing) {
+      existing.email = state.user.email;
+      existing.name = state.user.name;
+      existing.mssv = state.user.mssv;
+      existing.role = state.user.role;
+      existing.lastSeen = now;
+      existing.status = 'online';
+      existing.logoutAt = null;
+    } else {
+      logs.unshift({
+        id: TAB_SESSION_ID,
+        email: state.user.email,
+        name: state.user.name,
+        mssv: state.user.mssv || '',
+        role: state.user.role,
+        loginAt: now,
+        lastSeen: now,
+        logoutAt: null,
+        status: 'online',
+        device: getDeviceLabel(),
+        reason: ''
+      });
+    }
+    saveAccessLogs(logs);
+
+    clearInterval(heartbeatTimer);
+    heartbeatTimer = setInterval(() => {
+      if (!state.user) return;
+      if (state.user.role !== 'admin') {
+        const blockReason = checkEmailBlocked(state.user.email);
+        if (blockReason) {
+          logoutUser(`Tài khoản của bạn đã bị Quản trị viên chặn: ${blockReason}`);
+          return;
+        }
+        try {
+          const kick = JSON.parse(localStorage.getItem(FORCE_KICK_KEY) || 'null');
+          if (kick && (kick.sessionId === TAB_SESSION_ID || kick.email === state.user.email.toLowerCase()) && kick.at > (state.user.loginAt || 0)) {
+            logoutUser('Phiên truy cập của bạn đã bị Quản trị viên ngắt kết nối.');
+            return;
+          }
+        } catch {}
+      }
+      const curLogs = getAccessLogs();
+      const item = curLogs.find(x => x.id === TAB_SESSION_ID);
+      if (item && item.status === 'online') {
+        item.lastSeen = Date.now();
+        saveAccessLogs(curLogs);
+      }
+      if (state.user?.role === 'admin' && state.activeTab === 'admin') {
+        renderAdminLiveSection();
+      }
+    }, 5000);
+  }
+
+  function endSessionTracking() {
+    clearInterval(heartbeatTimer);
+    const logs = getAccessLogs();
+    const item = logs.find(x => x.id === TAB_SESSION_ID);
+    if (item && item.status === 'online') {
+      item.status = 'offline';
+      item.logoutAt = Date.now();
+      item.lastSeen = Date.now();
+      saveAccessLogs(logs);
+    }
+  }
+
+  function renderCopyrightUI() {
+    const cp = getCopyrightConfig();
+    if ($('footerCopyrightText')) {
+      $('footerCopyrightText').innerHTML = `<strong>© ${esc(cp.year)} ${esc(cp.owner)}</strong> • ${esc(cp.org)} • ${esc(cp.notice)}`;
+    }
+    if ($('loginCopyrightBar')) {
+      $('loginCopyrightBar').innerHTML = `
+        <div><strong>© ${esc(cp.year)} ${esc(cp.owner)}</strong> — ${esc(cp.org)}</div>
+        <div>${esc(cp.notice)} <button type="button" class="link-inline" id="btnLoginCopyright">Xem bản quyền</button></div>
+      `;
+      $('btnLoginCopyright')?.addEventListener('click', openCopyrightModal);
+    }
+  }
+
+  function openCopyrightModal() {
+    const cp = getCopyrightConfig();
+    if ($('copyrightModalBody')) {
+      $('copyrightModalBody').innerHTML = `
+        <div class="card-elev">
+          <div style="font-size:var(--fs-xs);color:var(--muted)">Sản phẩm / Hệ thống</div>
+          <div style="font-weight:700;color:var(--text);font-size:var(--fs-md)">EIU NurPath 2026 — Quản lý Lộ trình & Điều kiện Học phần Điều dưỡng</div>
+        </div>
+        <div class="card-elev">
+          <div style="font-size:var(--fs-xs);color:var(--muted)">Chủ sở hữu bản quyền</div>
+          <div style="font-weight:700;color:var(--sky);font-size:var(--fs-md)">${esc(cp.owner)}</div>
+          <div style="font-size:var(--fs-xs);color:var(--text-sec);margin-top:2px">${esc(cp.org)}</div>
+        </div>
+        <div class="card-elev">
+          <div style="font-size:var(--fs-xs);color:var(--muted)">Năm phát hành & Tuyên bố bảo vệ bản quyền</div>
+          <div style="margin-top:3px"><strong>© ${esc(cp.year)} ${esc(cp.owner)}.</strong> ${esc(cp.notice)}</div>
+        </div>
+      `;
+    }
+    openModal('copyrightModal');
+  }
+
   function ieltsNum(v) {
     const s = String(v || '');
     if (s.includes('6.0')) return 6.0;
     if (s.includes('5.5')) return 5.5;
     return 0;
   }
-  const roleLabel = r => r === 'advisor' ? 'Cố vấn / Giảng viên' : 'Sinh viên';
+
+  const roleLabel = r => r === 'admin' ? 'Quản trị viên (Admin)' : (r === 'advisor' ? 'Cố vấn / Giảng viên' : 'Sinh viên');
 
   function applyTheme(theme) {
     state.theme = theme === 'light' ? 'light' : 'dark';
@@ -1395,11 +1826,10 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
     if ($('btnSideTheme')) $('btnSideTheme').textContent = isLight ? 'Chuyển sang nền Tối' : 'Chuyển sang nền Sáng';
     if ($('btnRailTheme')) $('btnRailTheme').textContent = isLight ? 'Tối' : 'Sáng';
     if ($('btnMobileTheme')) $('btnMobileTheme').textContent = isLight ? 'Tối' : 'Sáng';
-    const ltBtn = $('loginThemeToggle');
-    if (ltBtn) {
-      ltBtn.innerHTML = isLight
-        ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Chế độ tối</span>`
-        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Chế độ sáng</span>`;
+    if ($('loginThemeToggle')) {
+      $('loginThemeToggle').innerHTML = isLight
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Nền tối</span>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><span>Nền sáng</span>';
     }
   }
 
@@ -1525,6 +1955,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
   }
 
   function switchTab(tabId) {
+    if (tabId === 'admin' && state.user?.role !== 'admin') tabId = 'overview';
     if (tabId === 'advisor' && state.user?.role !== 'advisor') tabId = 'overview';
     if (tabId === 'studentPdf' && state.user?.role !== 'student') tabId = 'overview';
     state.activeTab = tabId;
@@ -1532,6 +1963,9 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
     document.querySelectorAll('.nav-btn[data-tab], .rail-btn[data-tab]').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.tab === tabId);
     });
+    if (tabId === 'admin' && state.user?.role === 'admin') renderAdminView();
+    if (tabId === 'studentPdf' && state.user?.role === 'student') renderStudentPdfView();
+    if (tabId === 'advisor' && state.user?.role === 'advisor') renderAdvisorView();
     document.body.classList.remove('mobile-menu-open');
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -1732,22 +2166,27 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
     const stdEval = evaluateAll(state.stdCourses, '6.0');
     updateDynamicLabels(stdEval);
     renderShellUser();
+    renderCopyrightUI();
     renderOverview();
     renderStandardView(stdEval);
     renderCustomView();
     renderSimView();
     if (state.user?.role === 'advisor') renderAdvisorView();
     if (state.user?.role === 'student') renderStudentPdfView();
+    if (state.user?.role === 'admin') renderAdminView();
   }
 
   function renderShellUser() {
     if ($('globalIelts')) $('globalIelts').value = state.ielts;
+    const isAdmin = state.user?.role === 'admin';
     const isAdv = state.user?.role === 'advisor';
     const isSv = state.user?.role === 'student';
     if ($('navAdvisorBtn')) $('navAdvisorBtn').style.display = isAdv ? 'flex' : 'none';
     if ($('railAdvisorBtn')) $('railAdvisorBtn').style.display = isAdv ? 'grid' : 'none';
     if ($('navStudentPdfBtn')) $('navStudentPdfBtn').style.display = isSv ? 'flex' : 'none';
     if ($('railStudentPdfBtn')) $('railStudentPdfBtn').style.display = isSv ? 'grid' : 'none';
+    if ($('navAdminBtn')) $('navAdminBtn').style.display = isAdmin ? 'flex' : 'none';
+    if ($('railAdminBtn')) $('railAdminBtn').style.display = isAdmin ? 'grid' : 'none';
 
     if (state.user) {
       const name = state.user.name || state.user.email.split('@')[0];
@@ -1757,8 +2196,8 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
       if ($('sideAvatar')) $('sideAvatar').textContent = initials;
       if ($('railAvatar')) $('railAvatar').textContent = initials;
       if ($('sideRolePill')) {
-        $('sideRolePill').textContent = isAdv ? 'GV' : 'SV';
-        $('sideRolePill').className = `badge ${isAdv ? 'b-teal' : 'b-sky'}`;
+        $('sideRolePill').textContent = isAdmin ? 'ADM' : (isAdv ? 'GV' : 'SV');
+        $('sideRolePill').className = `badge ${isAdmin ? 'b-rose' : (isAdv ? 'b-teal' : 'b-sky')}`;
       }
       if ($('advAccountBadge')) $('advAccountBadge').textContent = `${name} • ${state.user.email}`;
     }
@@ -1776,6 +2215,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
       const pct = Math.min(100, Math.round((totalSavedTC / 186) * 100));
       const savedTxt = sp.savedAt ? `Lưu lúc ${sp.savedAt}` : 'Chưa lưu lộ trình cá nhân';
       const isAdv = state.user.role === 'advisor';
+      const isAdmin = state.user.role === 'admin';
 
       pc.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
@@ -1784,8 +2224,8 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
             <h2 style="font-size:var(--fs-lg);font-weight:700;color:var(--text)">${esc(state.user.name || 'Sinh viên EIU')}</h2>
             <div style="font-size:var(--fs-xs);color:var(--sky);font-weight:600">${esc(state.user.email)}</div>
             <div style="display:flex;gap:6px;margin-top:5px;flex-wrap:wrap">
-              <span class="badge ${isAdv?'b-teal':'b-sky'}">${esc(roleLabel(state.user.role))}</span>
-              <span class="badge b-slate mono">${isAdv?'Mã GV':'MSSV'}: ${esc(state.user.mssv || 'Chưa cập nhật')}</span>
+              <span class="badge ${isAdmin?'b-rose':(isAdv?'b-teal':'b-sky')}">${esc(roleLabel(state.user.role))}</span>
+              <span class="badge b-slate mono">${isAdmin?'Mã QT':(isAdv?'Mã GV':'MSSV')}: ${esc(state.user.mssv || 'Chưa cập nhật')}</span>
             </div>
           </div>
         </div>
@@ -1832,10 +2272,10 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
         const list = state.customPlan.length ? state.customPlan : state.savedProfilePlan.courses;
         const sems = state.customPlan.length ? state.customSemesters : (state.savedProfilePlan.semesters?.length ? state.savedProfilePlan.semesters : DEFAULT_SEMESTERS_16);
         const code = encodePlanPayload(state.user, state.ielts, sems, list);
-        copyText(code, '📤 Đã sao chép mã EIU26_... để gửi Cố vấn học tập!');
+        copyText(code, 'Đã sao chép mã EIU26_... để gửi Cố vấn học tập!');
       });
       $('btnOvEditProf')?.addEventListener('click', openAccountModal);
-      $('btnOvLogout')?.addEventListener('click', logoutUser);
+      $('btnOvLogout')?.addEventListener('click', () => logoutUser());
     }
     renderOverviewSearch();
   }
@@ -1998,7 +2438,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
     const bm = BLOCK_META[c.block] || BLOCK_META.DC;
     const grp = c.electiveGroup ? ELECTIVE_GROUPS.find(g => g.id === c.electiveGroup) : null;
     const isSel = c.code === state.stdSelected;
-    const stMap = { passed:['Đã đạt','b-teal'], studying:['Đang học','b-sky'], planned:['Dự kiến','b-slate'], failed:['Chưa đạt','b-rose'] };
+    const stMap = { passed:['✓ Đạt','b-teal'], studying:['Đang học','b-sky'], planned:['Dự kiến','b-slate'], failed:['Chưa đạt','b-rose'] };
     const [sLbl, sCls] = stMap[ev.readiness] || stMap.passed;
     return `
       <div class="c-card st-${ev.readiness} ${isSel?'hl-selected':''}" draggable="true" data-code="${esc(c.code)}">
@@ -2011,11 +2451,11 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
           <span class="badge b-slate mono">${c.credits} TC (${c.lt}/${c.th})</span>
           <span class="badge ${bm.cls}">${bm.short}</span>
           ${c.ielts ? `<span class="badge b-amber">${esc(c.ielts)}</span>` : ''}
-          ${ev.isBottleneck ? `<span class="badge b-amber">Mở ${ev.directUnlocks.length} môn</span>` : ''}
+          ${ev.isBottleneck ? `<span class="badge b-amber">Mở ${ev.directUnlocks.length}</span>` : ''}
         </div>
         ${grp ? `
           <select class="inline-swap" data-inline-swap="${esc(grp.id)}" title="Đổi môn tự chọn trong nhóm">
-            ${grp.options.map(o => `<option value="${esc(o.code)}" ${o.code===c.code?'selected':''}>${esc(o.code)} — ${esc(o.name)}</option>`).join('')}
+            ${grp.options.map(o => `<option value="${esc(o.code)}" ${o.code===c.code?'selected':''}>Đổi: ${esc(o.code)} — ${esc(o.name)}</option>`).join('')}
           </select>
         ` : ''}
       </div>
@@ -2058,15 +2498,15 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
       ` : ''}
 
       <div class="insp-sec">
-        <div class="insp-lbl" style="color:var(--amber)">Tiên quyết</div>
+        <div class="insp-lbl">Tiên quyết</div>
         <div class="chip-wrap">${chips(c.prereq||[])}</div>
       </div>
       <div class="insp-sec">
-        <div class="insp-lbl" style="color:var(--indigo)">Song hành</div>
+        <div class="insp-lbl">Song hành</div>
         <div class="chip-wrap">${chips(c.coreq||[])}</div>
       </div>
       <div class="insp-sec">
-        <div class="insp-lbl" style="color:var(--teal)">Mở khóa trực tiếp (${ev.directUnlocks.length}) • Toàn chuỗi (${ch.unlocks.size})</div>
+        <div class="insp-lbl">Mở khóa trực tiếp (${ev.directUnlocks.length}) • Toàn chuỗi (${ch.unlocks.size})</div>
         <div class="chip-wrap">${chips(ev.directUnlocks)}</div>
       </div>
 
@@ -2181,7 +2621,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
     state.isDirty = true;
     persistAll();
     renderAll();
-    showToast(`＋ Đã tạo thêm học kỳ: ${semFullLabel(newSem)}`);
+    showToast(`+ Đã tạo thêm học kỳ: ${semFullLabel(newSem)}`);
   }
 
   function addCourseToCustomPlan(code, targetSlot) {
@@ -2208,7 +2648,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
     state.isDirty = false;
     persistAll();
     renderAll();
-    showToast('💾 Đã lưu lộ trình cá nhân vào Hồ sơ sinh viên!');
+    showToast('Đã lưu lộ trình cá nhân vào Hồ sơ sinh viên!');
   }
 
   function renderCustomView() {
@@ -2234,7 +2674,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
     }
     if ($('customDirtyBadge')) {
       $('customDirtyBadge').innerHTML = state.isDirty
-        ? `<span class="badge b-amber">● Có thay đổi chưa lưu vào hồ sơ</span>`
+        ? `<span class="badge b-amber">Có thay đổi chưa lưu vào hồ sơ</span>`
         : (state.savedProfilePlan.savedAt ? `<span class="badge b-teal">✓ Đã lưu hồ sơ (${esc(state.savedProfilePlan.savedAt)})</span>` : `<span class="badge b-slate">Chưa lưu hồ sơ</span>`);
     }
 
@@ -2273,7 +2713,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
               <div class="mono" style="font-weight:600;font-size:var(--fs-xs);color:var(--text)">${esc(c.code)} <span class="badge b-slate">${c.credits} TC</span></div>
               <div style="font-size:11.5px;color:var(--muted)">${esc(c.name)}</div>
             </div>
-            <button class="btn ${isP?'btn-teal':'btn-primary'} btn-xs" data-bank-add="${esc(c.code)}" ${isP?'disabled':''}>${isP?'✓ Đã xếp':'＋ Xếp'}</button>
+            <button class="btn ${isP?'btn-teal':'btn-primary'} btn-xs" data-bank-add="${esc(c.code)}" ${isP?'disabled':''}>${isP?'✓ Đã xếp':'+ Xếp'}</button>
           </div>
         `;
       }).join('') : `<div style="text-align:center;padding:18px;font-size:var(--fs-xs);color:var(--muted)">Không còn môn nào khớp bộ lọc.</div>`;
@@ -2304,7 +2744,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
               <span class="sem-title">${esc(semFullLabel(sem))}</span>
               <div style="display:flex;gap:3px;align-items:center">
                 ${sem.isCustom ? `
-                  <button class="btn btn-secondary btn-xs" data-rename-sem="${sem.id}" title="Đổi tên">✏️</button>
+                  <button class="btn btn-secondary btn-xs" data-rename-sem="${sem.id}" title="Đổi tên">Sửa</button>
                   <button class="btn btn-secondary btn-xs" data-toggle-semtype="${sem.id}" title="Chuyển HK Chính ↔ HK Hè">⇄</button>
                   <button class="btn btn-rose btn-xs" data-del-sem="${sem.id}" title="Xóa học kỳ">✕</button>
                 ` : `<span class="badge ${sem.isSummer?'b-amber':'b-slate'}">${sem.weeks}</span>`}
@@ -2312,7 +2752,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
             </div>
             <div class="sem-meta">
               <span>${items.length} môn • <strong class="mono" style="color:${over?'var(--rose)':'var(--text)'}">${semTC} / ${sem.max} TC</strong></span>
-              ${over ? `<span class="badge b-rose">Vượt tải</span>` : (sem.isCustom ? `<span class="badge ${sem.isSummer?'b-amber':'b-sky'}">${sem.weeks}</span>` : '')}
+              ${over ? `<span class="badge b-rose">⚠ Vượt tải</span>` : (sem.isCustom ? `<span class="badge ${sem.isSummer?'b-amber':'b-sky'}">${sem.weeks}</span>` : '')}
             </div>
           </div>
           <div class="sem-body">
@@ -2323,7 +2763,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
                   <div class="c-top">
                     <span class="c-code">${esc(c.code)} <span style="font-weight:500;color:var(--muted)">(${c.credits} TC)</span></span>
                     <select class="select-sm" style="padding:2px 6px;min-height:26px;font-size:11px" data-st-code="${esc(c.code)}">
-                      <option value="passed" ${c.status==='passed'?'selected':''}>Đã đạt</option>
+                      <option value="passed" ${c.status==='passed'?'selected':''}>✓ Đã đạt</option>
                       <option value="studying" ${c.status==='studying'?'selected':''}>Đang học</option>
                       <option value="planned" ${c.status==='planned'?'selected':''}>Dự kiến</option>
                       <option value="failed" ${c.status==='failed'?'selected':''}>Chưa đạt</option>
@@ -2375,7 +2815,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
             <option value="summer" ${sug.isSummer?'selected':''}>HK Hè • 8+2w • ≤10 TC</option>
           </select>
         </div>
-        <button id="btnConfirmAddSem" class="btn btn-primary btn-block" style="margin-top:4px">＋ Tạo thêm học kỳ</button>
+        <button id="btnConfirmAddSem" class="btn btn-primary btn-block" style="margin-top:4px">+ Tạo thêm học kỳ</button>
       </div>
     `;
 
@@ -2653,10 +3093,9 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
     }));
   }
 
-  // ==================== TAB 05: ADVISOR / LECTURER WORKSPACE ====================
+  // ==================== TAB 05 (ADVISOR): LECTURER WORKSPACE ====================
   function buildDemoStudentCode(variant) {
     if (variant === 1) {
-      // SV mẫu 1: Nguyễn Thùy Linh — Đúng tiến độ (~88 TC passed, 18 TC studying), IELTS 5.5, chờ IELTS 6.0 mở lớp Năm 3
       const courses = DEFAULT_COURSES.map(c => {
         const copy = clone(c);
         if (c.slot <= 6) copy.status = 'passed';
@@ -2669,18 +3108,17 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
         '5.5', DEFAULT_SEMESTERS_16, courses
       );
     }
-    // SV mẫu 2: Trần Minh Khoa — Rớt NUR 313, NUR 323/324 xung đột ở HK 3.2, quá tải 20 TC ở HK 3.2
     const courses = DEFAULT_COURSES.map(c => {
       const copy = clone(c);
       if (c.slot <= 7) copy.status = 'passed';
       else if (c.slot === 9) copy.status = c.code === 'NUR 313' ? 'failed' : 'passed';
       else if (c.slot === 10) copy.status = 'studying';
       else copy.status = 'planned';
-      if (c.code === 'NUR 340' || c.code === 'NUR 331') copy.slot = 10; // tạo quá tải 20 TC ở HK 3.2
+      if (c.code === 'NUR 340' || c.code === 'NUR 331') copy.slot = 10;
       return copy;
     });
     return encodePlanPayload(
-      { name: 'Trần Minh Khoa', mssv: '2677203042', email: 'khoa.tran.nur26@eiu.edu.vn' },
+      { name: 'Trần Minh Khoa', mssv: '2677203042', email: 'khoa.tran.sns26@eiu.edu.vn' },
       '6.0', DEFAULT_SEMESTERS_16, courses
     );
   }
@@ -2792,7 +3230,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
         found++;
       }
     } catch (e) { console.warn(e); }
-    showToast(found ? `💻 Đã quét và đồng bộ ${found} hồ sơ SV trên trình duyệt này!` : 'Không tìm thấy hồ sơ SV nào đã xếp môn trên trình duyệt này.');
+    showToast(found ? `Đã quét và đồng bộ ${found} hồ sơ SV trên trình duyệt này!` : 'Không tìm thấy hồ sơ SV nào đã xếp môn trên trình duyệt này.');
   }
 
   function renderAdvisorView() {
@@ -2846,8 +3284,8 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
 
     const rList = $('advRosterList');
     if (rList) {
-      const riskMap = { ok:['✅ Ổn định','b-teal'], warn:['⚠️ Cần lưu ý','b-amber'], high:['🚨 Nguy cơ trễ','b-rose'] };
-      const advStMap = { pending:'Chưa duyệt', approved:'✅ Đã duyệt', meeting:'⚠️ Cần gặp', warning:'🚨 Cảnh báo HV' };
+      const riskMap = { ok:['✓ Ổn định','b-teal'], warn:['⚠ Cần lưu ý','b-amber'], high:['⚠ Nguy cơ trễ','b-rose'] };
+      const advStMap = { pending:'Chưa duyệt', approved:'✓ Đã duyệt', meeting:'⚠ Cần gặp', warning:'⚠ Cảnh báo HV' };
 
       rList.innerHTML = filtered.length ? filtered.map(r => {
         const a = auditedMap[r.id];
@@ -2899,7 +3337,6 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
     if (!rec) {
       panel.innerHTML = `
         <div class="card" style="text-align:center;padding:42px 20px">
-          <div style="font-size:38px;margin-bottom:8px">🎓</div>
           <h3 style="font-size:var(--fs-lg);font-weight:700;color:var(--text);margin-bottom:6px">Chọn hoặc nhập mã Sinh viên để Kiểm toán Lộ trình</h3>
           <p style="font-size:var(--fs-sm);color:var(--muted);max-width:500px;margin:0 auto">
             Hệ thống sẽ tự động kiểm tra vi phạm tiên quyết/song hành, môn bị chặn do thiếu IELTS, học kỳ vượt tải tín chỉ, 4 môn nút cổ chai và tiến độ 5 khối kiến thức CTĐT 2026.
@@ -2911,18 +3348,17 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
 
     const a = auditedMap[rec.id];
     const sems = rec.semesters?.length ? rec.semesters : DEFAULT_SEMESTERS_16;
-    const stText = { passed:'✅ Đạt', studying:'📘 Đang học', planned:'🗓️ Dự kiến', failed:'❌ Chưa đạt', unplaced:'⬜ Chưa xếp' };
+    const stText = { passed:'✓ Đạt', studying:'Đang học', planned:'Dự kiến', failed:'Chưa đạt', unplaced:'Chưa xếp' };
     const stCls = { passed:'b-teal', studying:'b-sky', planned:'b-slate', failed:'b-rose', unplaced:'b-slate' };
 
     panel.innerHTML = `
       <div class="card" style="display:flex;flex-direction:column;gap:14px">
-        <!-- Audit Header -->
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border)">
           <div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               <h3 style="font-size:var(--fs-lg);font-weight:700;color:var(--text)">${esc(rec.profile.name)}</h3>
               <span class="badge b-slate mono">${esc(rec.profile.mssv || 'N/A')}</span>
-              <span class="badge ${ieltsNum(rec.ielts)>=6?'b-teal':'b-amber'}">🌐 IELTS ${esc(rec.ielts==='none'?'Chưa đạt 5.5':rec.ielts)}</span>
+              <span class="badge ${ieltsNum(rec.ielts)>=6?'b-teal':'b-amber'}">IELTS ${esc(rec.ielts==='none'?'Chưa đạt 5.5':rec.ielts)}</span>
             </div>
             <div style="font-size:var(--fs-xs);color:var(--muted);margin-top:4px">
               ${esc(rec.profile.email || '')} • Dự kiến tốt nghiệp: <strong style="color:var(--sky)">${slotLabel(a.gradSlot, sems)}</strong> • Cập nhật: ${esc(rec.updatedAt)}
@@ -2931,16 +3367,15 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
           <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center">
             <select id="advStatusSel" class="select-sm">
               <option value="pending" ${rec.advisingStatus==='pending'?'selected':''}>Chưa duyệt</option>
-              <option value="approved" ${rec.advisingStatus==='approved'?'selected':''}>✅ Đã duyệt lộ trình</option>
-              <option value="meeting" ${rec.advisingStatus==='meeting'?'selected':''}>⚠️ Cần gặp tư vấn</option>
-              <option value="warning" ${rec.advisingStatus==='warning'?'selected':''}>🚨 Cảnh báo học vụ</option>
+              <option value="approved" ${rec.advisingStatus==='approved'?'selected':''}>✓ Đã duyệt lộ trình</option>
+              <option value="meeting" ${rec.advisingStatus==='meeting'?'selected':''}>⚠ Cần gặp tư vấn</option>
+              <option value="warning" ${rec.advisingStatus==='warning'?'selected':''}>⚠ Cảnh báo học vụ</option>
             </select>
-            <button id="btnAdvCopyFeedback" class="btn btn-teal btn-sm">📋 Sao chép nhận xét gửi SV</button>
-            <button id="btnAdvExportCsv" class="btn btn-secondary btn-sm">⬇️ Xuất CSV SV</button>
+            <button id="btnAdvCopyFeedback" class="btn btn-teal btn-sm">Sao chép nhận xét gửi SV</button>
+            <button id="btnAdvExportCsv" class="btn btn-secondary btn-sm">Xuất CSV SV</button>
           </div>
         </div>
 
-        <!-- 5-Block Credit Breakdown -->
         <div>
           <div style="font-size:var(--fs-xs);font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:7px">Tiến độ 5 khối kiến thức CTĐT 2026 (Đạt + Đang học / Yêu cầu)</div>
           <div class="block-strip" style="margin-top:0">
@@ -2961,7 +3396,6 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
           </div>
         </div>
 
-        <!-- Automated 5-Point Audit Report -->
         <div class="audit-grid">
           <div class="audit-box">
             <div class="audit-title">
@@ -2971,7 +3405,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
             <div class="audit-list">
               ${a.prereqViolations.length ? a.prereqViolations.map(v => `
                 <div class="audit-row"><strong class="mono" style="color:var(--rose)">${esc(v.course.code)}</strong> (${slotLabel(v.course.slot, sems)}): ${esc(v.reasons.join(' • '))}</div>
-              `).join('') : `<div style="color:var(--teal)">✅ Không có vi phạm tiên quyết/song hành.</div>`}
+              `).join('') : `<div style="color:var(--teal)">✓ Không có vi phạm tiên quyết/song hành.</div>`}
             </div>
           </div>
 
@@ -2983,7 +3417,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
             <div class="audit-list">
               ${a.ieltsBlocked.length ? a.ieltsBlocked.map(x => `
                 <div class="audit-row"><strong class="mono" style="color:var(--amber)">${esc(x.course.code)}</strong> — ${esc(x.course.name)} <span class="badge b-amber">${esc(x.req)}</span></div>
-              `).join('') : `<div style="color:var(--teal)">✅ Đáp ứng đủ điều kiện Tiếng Anh cho các môn đã xếp.</div>`}
+              `).join('') : `<div style="color:var(--teal)">✓ Đáp ứng đủ điều kiện Tiếng Anh cho các môn đã xếp.</div>`}
             </div>
           </div>
 
@@ -2994,8 +3428,8 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
             </div>
             <div class="audit-list">
               ${a.overloadedSems.length ? a.overloadedSems.map(o => `
-                <div class="audit-row"><strong style="color:var(--rose)">${esc(semFullLabel(o.sem))}</strong>: <span class="mono">${o.tc} / ${o.max} TC</span> (vượt ${o.tc - o.max} TC)</div>
-              `).join('') : `<div style="color:var(--teal)">✅ Tất cả học kỳ đều trong giới hạn tín chỉ.</div>`}
+                <div class="audit-row"><strong class="mono" style="color:var(--rose)">${esc(semFullLabel(o.sem))}</strong>: <span class="mono">${o.tc} / ${o.max} TC</span> (vượt ${o.tc - o.max} TC)</div>
+              `).join('') : `<div style="color:var(--teal)">✓ Tất cả học kỳ đều trong giới hạn tín chỉ.</div>`}
             </div>
           </div>
 
@@ -3007,22 +3441,20 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
             <div class="chip-wrap" style="margin-bottom:8px">
               ${a.bottlenecks.map(b => `<span class="badge ${stCls[b.status]} mono">${b.code}: ${stText[b.status]}</span>`).join('')}
             </div>
-            ${a.failedCourses.length ? `<div style="font-size:var(--fs-xs);color:var(--rose)">Cần học lại: ${a.failedCourses.map(c => `<strong class="mono">${esc(c.code)}</strong>`).join(', ')}</div>` : `<div style="font-size:var(--fs-xs);color:var(--teal)">✅ Không có môn nào đang ở trạng thái Chưa đạt.</div>`}
+            ${a.failedCourses.length ? `<div style="font-size:var(--fs-xs);color:var(--rose)">Cần học lại: ${a.failedCourses.map(c => `<strong class="mono">${esc(c.code)}</strong>`).join(', ')}</div>` : `<div style="font-size:var(--fs-xs);color:var(--teal)">✓ Không có môn nào đang ở trạng thái Chưa đạt.</div>`}
           </div>
         </div>
 
-        <!-- Section 5: Missing Mandatory Courses -->
         <details class="card-elev">
           <summary style="cursor:pointer;font-size:var(--fs-xs);font-weight:700;color:var(--text)">5. Môn bắt buộc CTĐT 2026 chưa xếp vào lộ trình (${a.missingMandatory.length} môn)</summary>
           <div class="chip-wrap" style="margin-top:8px">
-            ${a.missingMandatory.length ? a.missingMandatory.map(c => `<span class="badge b-slate mono">${esc(c.code)} (${c.credits} TC)</span>`).join('') : `<span style="font-size:var(--fs-xs);color:var(--teal)">✅ Sinh viên đã xếp đủ toàn bộ môn bắt buộc.</span>`}
+            ${a.missingMandatory.length ? a.missingMandatory.map(c => `<span class="badge b-slate mono">${esc(c.code)} (${c.credits} TC)</span>`).join('') : `<span style="font-size:var(--fs-xs);color:var(--teal)">✓ Sinh viên đã xếp đủ toàn bộ môn bắt buộc.</span>`}
           </div>
         </details>
 
-        <!-- Read-only Visual Semester Grid -->
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
-            <div style="font-size:var(--fs-sm);font-weight:700;color:var(--text)">🗓️ Lưới Lộ trình Học kỳ của Sinh viên (Nhấp thẻ môn để xem tiên quyết & mở khóa)</div>
+            <div style="font-size:var(--fs-sm);font-weight:700;color:var(--text)">Lưới Lộ trình Học kỳ của Sinh viên (Nhấp thẻ môn để xem tiên quyết & mở khóa)</div>
           </div>
           <div id="advInlineCourseInfo" style="margin-bottom:8px"></div>
           <div class="sem-grid">
@@ -3052,7 +3484,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
                           <div class="c-name">${esc(c.name)}</div>
                           <div class="c-badges">
                             <span class="badge b-slate mono">${c.credits} TC</span>
-                            ${ev.conflicts.map(m => `<span class="badge b-rose">⚠️ ${esc(m)}</span>`).join('')}
+                            ${ev.conflicts.map(m => `<span class="badge b-rose">⚠ ${esc(m)}</span>`).join('')}
                           </div>
                         </div>
                       `;
@@ -3064,9 +3496,8 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
           </div>
         </div>
 
-        <!-- Advisor Notes -->
         <div>
-          <label class="form-lbl" for="advNotesInput">📝 Ghi chú Cố vấn học tập (tự động lưu theo tài khoản cố vấn)</label>
+          <label class="form-lbl" for="advNotesInput">Ghi chú Cố vấn học tập (tự động lưu theo tài khoản cố vấn)</label>
           <textarea id="advNotesInput" class="input" placeholder="Nhập nhận xét, khuyến nghị điều chỉnh học kỳ hoặc nhắc nhở chứng chỉ IELTS cho sinh viên...">${esc(rec.notes || '')}</textarea>
         </div>
       </div>
@@ -3095,7 +3526,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
         `- Học kỳ vượt tải: ${a.overloadedSems.length ? a.overloadedSems.map(o => `${semFullLabel(o.sem)} (${o.tc}/${o.max} TC)`).join(', ') : 'Không có'}`,
         `- Ghi chú của Cố vấn (${state.user?.name || 'GV'}): ${rec.notes || 'Lộ trình hợp lý, tiếp tục phát huy.'}`
       ];
-      copyText(lines.join('\n'), '📋 Đã sao chép nhận xét cố vấn để gửi cho sinh viên!');
+      copyText(lines.join('\n'), 'Đã sao chép nhận xét cố vấn để gửi cho sinh viên!');
     });
 
     panel.querySelectorAll('[data-adv-course]').forEach(el => el.addEventListener('click', () => {
@@ -3108,9 +3539,9 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
         info.innerHTML = `
           <div class="card-elev" style="font-size:var(--fs-xs);display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:var(--sky)">
             <strong class="mono" style="color:var(--sky)">${esc(c.code)} — ${esc(c.name)}</strong>
-            <span>🟠 Tiên quyết: <strong class="mono">${(c.prereq||[]).join(', ') || 'Không'}</strong></span>
-            <span>🟣 Song hành: <strong class="mono">${(c.coreq||[]).join(', ') || 'Không'}</strong></span>
-            <span>🟢 Mở khóa: <strong class="mono">${ev.directUnlocks.join(', ') || 'Không'}</strong></span>
+            <span>Tiên quyết: <strong class="mono">${(c.prereq||[]).join(', ') || 'Không'}</strong></span>
+            <span>Song hành: <strong class="mono">${(c.coreq||[]).join(', ') || 'Không'}</strong></span>
+            <span>Mở khóa: <strong class="mono">${ev.directUnlocks.join(', ') || 'Không'}</strong></span>
           </div>
         `;
       }
@@ -3118,237 +3549,146 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
     }));
   }
 
-  // ==================== TAB 05 (SV): PDF TIMETABLE ENGINE ====================
-  const DAYS_ORDER = ['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','Chủ nhật'];
-
-  const SAMPLE_TKB_ROWS = [
-    {code:'NUR 313',group:'N01',name:'Lý thuyết chăm sóc sức khỏe bệnh người lớn I',day:'Thứ 2',time:'07:30 - 09:30',room:'B1.204',studyPeriod:'Tuần 1–10 (07/09 – 15/11/2026)'},
-    {code:'NUR 314',group:'N01',name:'Lý thuyết chăm sóc sức khỏe bệnh người lớn II',day:'Thứ 2',time:'09:45 - 11:45',room:'B1.204',studyPeriod:'Tuần 1–10 (07/09 – 15/11/2026)'},
-    {code:'BSC 316',group:'N01',name:'Dinh dưỡng tiết chế',day:'Thứ 2',time:'08:30 - 10:30',room:'B3.105',studyPeriod:'Tuần 1–10 (07/09 – 15/11/2026)'},
-    {code:'NUR 209',group:'N01',name:'Kiểm soát nhiễm khuẩn trong thực hành điều dưỡng',day:'Thứ 3',time:'07:30 - 09:30',room:'SimLab 1',studyPeriod:'Tuần 1–10 (07/09 – 15/11/2026)'},
-    {code:'COMS 101',group:'N01',name:'Kỹ năng giao tiếp',day:'Thứ 3',time:'08:00 - 10:00',room:'B2.301',studyPeriod:'Tuần 1–5 (07/09 – 11/10/2026)'},
-    {code:'COMS 101',group:'N02',name:'Kỹ năng giao tiếp',day:'Thứ 5',time:'12:30 - 14:30',room:'B2.302',studyPeriod:'Tuần 6–10 (12/10 – 15/11/2026)'},
-    {code:'NUR 320',group:'N01',name:'Thực hành bệnh viện điều dưỡng cơ sở',day:'Thứ 3',time:'12:30 - 16:00',room:'BV Quốc tế Becamex',studyPeriod:'Tuần 3–10 (21/09 – 15/11/2026)'},
-    {code:'RESE 411',group:'N01',name:'Nghiên cứu khoa học',day:'Thứ 4',time:'07:30 - 09:30',room:'B1.302',studyPeriod:'Tuần 1–10 (07/09 – 15/11/2026)'},
-    {code:'BSC 313',group:'N01',name:'Y học cổ truyền',day:'Thứ 4',time:'09:45 - 11:45',room:'B3.201',studyPeriod:'Tuần 1–10 (07/09 – 15/11/2026)'},
-    {code:'PSYC 120',group:'N01',name:'Tâm lý – Đạo đức điều dưỡng',day:'Thứ 4',time:'13:00 - 15:00',room:'B1.205',studyPeriod:'Tuần 1–10 (07/09 – 15/11/2026)'},
-    {code:'NUR 330',group:'N01',name:'Lý thuyết chăm sóc sức khỏe trẻ em',day:'Thứ 5',time:'07:30 - 09:30',room:'B1.206',studyPeriod:'Tuần 1–10 (07/09 – 15/11/2026)'},
-    {code:'NUR 324',group:'N01',name:'Thực hành chăm sóc sức khỏe bệnh người lớn II',day:'Thứ 5',time:'12:30 - 16:30',room:'BV Đa khoa Bình Dương',studyPeriod:'Tuần 3–10 (21/09 – 15/11/2026)'},
-    {code:'STAT 101',group:'N01',name:'Xác suất thống kê I',day:'Thứ 6',time:'07:30 - 09:30',room:'B2.104',studyPeriod:'Tuần 1–10 (07/09 – 15/11/2026)'},
-    {code:'NUR 207',group:'N01',name:'Nền tảng Điều dưỡng và Điều dưỡng cơ sở II',day:'Thứ 6',time:'13:30 - 16:00',room:'SimLab 2',studyPeriod:'Tuần 1–10 (07/09 – 15/11/2026)'}
-  ];
-
-  function getTermWeekConfig() {
-    const sem = state.customSemesters.find(s => s.id === Number(state.pdfTargetSem));
-    const isSummer = !!(sem && sem.isSummer);
-    return {
-      isSummer,
-      studyWeeks: isSummer ? 8 : 10,
-      totalWeeks: isSummer ? 10 : 12,
-      semLabel: sem ? semFullLabel(sem) : 'HK Chính'
-    };
+  // ==================== TAB 05 (STUDENT): PDF TIMETABLE & CLASH DETECTOR ====================
+  function parseTimeMins(tStr) {
+    const m = String(tStr || '').match(/(\d{1,2})[:h.](\d{2})\s*[-–~to]+\s*(\d{1,2})[:h.](\d{2})/i);
+    if (!m) return null;
+    return [Number(m[1]) * 60 + Number(m[2]), Number(m[3]) * 60 + Number(m[4])];
   }
 
-  function parseStudyPeriod(raw, defaultEnd = 10, isSummer = false) {
-    const s = String(raw || '').trim();
-    const wm = s.match(/(?:tuần|tuan|week|w|t)\s*(\d{1,2})\s*[-–~]\s*(?:tuần|tuan|week|w|t)?\s*(\d{1,2})/i);
-    const dm = s.match(/(\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)\s*[-–~]\s*(\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)/);
-    let startWeek = 1, endWeek = defaultEnd;
-    if (wm) {
-      startWeek = Math.max(1, Math.min(16, Number(wm[1])));
-      endWeek = Math.max(startWeek, Math.min(16, Number(wm[2])));
-    }
-    let studyPeriod = '';
-    if (wm && dm) studyPeriod = `Tuần ${startWeek}–${endWeek} (${dm[1]} – ${dm[2]})`;
-    else if (wm) studyPeriod = `Tuần ${startWeek}–${endWeek}${isSummer ? ' (HK Hè)' : ''}`;
-    else if (dm) studyPeriod = `Tuần ${startWeek}–${endWeek} (${dm[1]} – ${dm[2]})`;
-    else studyPeriod = `Tuần ${startWeek}–${endWeek}${isSummer ? ' (HK Hè)' : ''}`;
-    return { startWeek, endWeek, studyPeriod };
-  }
-
-  function normalizeDay(raw) {
-    const s = String(raw || '').trim().toLowerCase();
-    if (/cn|chủ nhật|chu nhat|sun/.test(s)) return 'Chủ nhật';
-    const m = s.match(/(?:thứ|thu|t)?\s*([2-7])/);
-    if (m) return `Thứ ${m[1]}`;
-    if (/mon/.test(s)) return 'Thứ 2';
-    if (/tue/.test(s)) return 'Thứ 3';
-    if (/wed/.test(s)) return 'Thứ 4';
-    if (/thu/.test(s)) return 'Thứ 5';
-    if (/fri/.test(s)) return 'Thứ 6';
-    if (/sat/.test(s)) return 'Thứ 7';
+  function normalizeDayLabel(raw) {
+    const s = String(raw || '').toLowerCase();
+    if (/thứ\s*2|thu\s*2|\bt2\b|mon/i.test(s)) return 'Thứ 2';
+    if (/thứ\s*3|thu\s*3|\bt3\b|tue/i.test(s)) return 'Thứ 3';
+    if (/thứ\s*4|thu\s*4|\bt4\b|wed/i.test(s)) return 'Thứ 4';
+    if (/thứ\s*5|thu\s*5|\bt5\b|thu\b/i.test(s)) return 'Thứ 5';
+    if (/thứ\s*6|thu\s*6|\bt6\b|fri/i.test(s)) return 'Thứ 6';
+    if (/thứ\s*7|thu\s*7|\bt7\b|sat/i.test(s)) return 'Thứ 7';
+    if (/chủ\s*nhật|chu\s*nhat|\bcn\b|sun/i.test(s)) return 'Chủ nhật';
     return 'Thứ 2';
   }
 
-  function parseTimeRange(raw) {
-    const s = String(raw || '').trim();
-    const hm = s.match(/(\d{1,2})\s*[:hH]\s*(\d{2})?\s*[-–~]\s*(\d{1,2})\s*[:hH]\s*(\d{2})?/);
-    if (hm) {
-      const sh = Number(hm[1]), sm = Number(hm[2] || 0);
-      const eh = Number(hm[3]), em = Number(hm[4] || 0);
-      const pad = n => String(n).padStart(2,'0');
-      return { time: `${pad(sh)}:${pad(sm)} – ${pad(eh)}:${pad(em)}`, startMin: sh*60+sm, endMin: eh*60+em };
+  function parseWeekSpan(periodStr, maxWeeks = 12) {
+    const m = String(periodStr || '').match(/tuần\s*(\d{1,2})\s*[-–~]\s*(\d{1,2})/i);
+    if (m) {
+      const a = Math.max(1, Number(m[1]));
+      const b = Math.min(maxWeeks, Math.max(a, Number(m[2])));
+      return { wStart: a, wEnd: b };
     }
-    const tiet = s.match(/tiết\s*(\d{1,2})\s*[-–]\s*(\d{1,2})/i);
-    if (tiet) {
-      const t1 = Number(tiet[1]), t2 = Number(tiet[2]);
-      const startMap = {1:450,2:500,3:555,4:610,5:660,6:780,7:830,8:885,9:940,10:990,11:1065,12:1115};
-      const sMin = startMap[t1] || 450;
-      const eMin = (startMap[t2] || (sMin + 100)) + 50;
-      const fmt = m => `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
-      return { time: `${fmt(sMin)} – ${fmt(eMin)}`, startMin: sMin, endMin: eMin };
-    }
-    return { time: '07:30 – 09:30', startMin: 450, endMin: 570 };
+    return { wStart: 1, wEnd: Math.min(10, maxWeeks) };
   }
 
-  function makePdfClass(row, idx = 0) {
+  function parseTimetableText(text, sourceLabel = 'PDF') {
     const catalog = getAllCatalogCourses();
-    const code = String(row.code || '').trim().toUpperCase().replace(/^([A-Z]{2,5})\s*(\d{3})$/, '$1 $2');
-    const ref = catalog.find(c => c.code === code);
-    const tr = parseTimeRange(row.time);
-    const cfg = getTermWeekConfig();
-    const sp = parseStudyPeriod(row.studyPeriod || row.weeks || '', cfg.studyWeeks, cfg.isSummer);
-    return {
-      id: row.id || `cls_${Date.now()}_${idx}_${Math.random().toString(36).slice(2,6)}`,
-      code,
-      group: (row.group || '').trim() || `N0${(idx % 3) + 1}`,
-      name: (row.name && row.name.trim().length >= 3) ? row.name.trim() : (ref?.name || code),
-      day: normalizeDay(row.day),
-      time: tr.time,
-      startMin: tr.startMin,
-      endMin: tr.endMin,
-      startWeek: row.startWeek || sp.startWeek,
-      endWeek: row.endWeek || sp.endWeek,
-      studyPeriod: row.studyPeriod ? sp.studyPeriod : sp.studyPeriod,
-      room: (row.room || '').trim() || 'Chưa rõ phòng',
-      credits: ref ? Number(ref.credits) : (Number(row.credits) || 3),
-      picked: !!row.picked
-    };
-  }
-
-  function parseTimetableText(rawText) {
-    const lines = String(rawText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
     const results = [];
-    const codeRe = /\b([A-Z]{2,5})\s*[- ]?\s*(\d{3})\b/;
-    const groupRe = /\b(N\d{2}|G\d{1,2}|Nhóm\s*\d+)\b/i;
-    const dayRe = /(Thứ\s*[2-7]|Thu\s*[2-7]|Chủ\s*nhật|Chu\s*nhat|T[2-7]\b|CN\b|Mon|Tue|Wed|Thu|Fri|Sat|Sun)/i;
-    const timeRe = /(\d{1,2}\s*[:hH]\s*\d{0,2}\s*[-–~]\s*\d{1,2}\s*[:hH]\s*\d{0,2}|Tiết\s*\d{1,2}\s*[-–]\s*\d{1,2})/i;
-    const roomRe = /\b(B\d\.\d{3}|A\d\.\d{3}|SimLab\s*\d*|Lab\s*\w*|BV\s+[^|,;\t]+|Phòng\s*\w+)/i;
-    const periodRe = /((?:Tuần|Tuan|Week|W|T)\s*\d{1,2}\s*[-–~]\s*(?:Tuần|Tuan|Week|W|T)?\s*\d{1,2}(?:\s*\([^)]+\))?|\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\s*[-–~]\s*\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)/i;
+    const codeRe = /\b([A-Z]{2,5})\s*[-]?\s*(\d{3})\b/;
+    const dayRe = /(Thứ\s*[2-7]|Chủ\s*nhật|Thu\s*[2-7]|Chu\s*nhat|\bT[2-7]\b|\bCN\b|Mon|Tue|Wed|Thu|Fri|Sat|Sun)/i;
+    const timeRe = /(\d{1,2}[:h.]\d{2}\s*[-–~]\s*\d{1,2}[:h.]\d{2})/i;
+    const weekRe = /(Tuần\s*\d{1,2}\s*[-–~]\s*\d{1,2}(?:\s*\([^)]+\))?|\d{2}\/\d{2}\s*[-–~]\s*\d{2}\/\d{2}(?:\/\d{2,4})?)/i;
 
-    lines.forEach((line, idx) => {
-      if (line.includes('|')) {
-        const p = line.split('|').map(x => x.trim());
-        const cm = (p[0] || '').match(codeRe);
-        if (cm) {
-          const gm = (p[0] || '').match(groupRe);
-          results.push(makePdfClass({
-            code: `${cm[1]} ${cm[2]}`,
-            group: gm ? gm[1].toUpperCase() : '',
-            name: p[1] || '',
-            day: p[2] || 'Thứ 2',
-            time: p[3] || '07:30 - 09:30',
-            room: p[4] || 'B1.204',
-            studyPeriod: p[5] || ''
-          }, idx));
-          return;
-        }
-      }
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
       const cm = line.match(codeRe);
-      if (!cm) return;
-      const code = `${cm[1]} ${cm[2]}`;
-      const gm = line.match(groupRe);
-      const dm = line.match(dayRe);
-      const tm = line.match(timeRe);
-      const rm = line.match(roomRe);
-      const pm = line.match(periodRe);
-      let rest = line.replace(cm[0], '');
-      if (gm) rest = rest.replace(gm[0], '|');
-      if (dm) rest = rest.replace(dm[0], '|');
-      if (tm) rest = rest.replace(tm[0], '|');
-      if (rm) rest = rest.replace(rm[0], '|');
-      if (pm) rest = rest.replace(pm[0], '|');
-      const chunks = rest.split(/[|\t;]+/).map(x => x.trim()).filter(Boolean);
-      const name = chunks.find(x => x.length > 3) || '';
-      results.push(makePdfClass({
+      if (!cm) continue;
+      const code = `${cm[1].toUpperCase()} ${cm[2]}`;
+      const chunk = [line, lines[i + 1] || '', lines[i + 2] || ''].join(' | ');
+      const dm = chunk.match(dayRe);
+      const tm = chunk.match(timeRe);
+      if (!dm && !tm) continue;
+
+      const ref = catalog.find(x => x.code === code);
+      const parts = line.split(/\s*\|\s*|\t+/).map(x => x.trim()).filter(Boolean);
+      const roomMatch = chunk.match(/\b([A-Z]\d{1,2}[-.]\d{2,4}|BV\s+[^|,\d]+|Lab\s*[^|,]+|Phòng\s*[^|,]+)\b/i);
+      const periodMatch = chunk.match(weekRe);
+      const periodText = periodMatch ? periodMatch[1].trim() : 'Tuần 1-10';
+      const span = parseWeekSpan(periodText, 12);
+
+      let parsedName = ref?.name || '';
+      if (parts.length >= 2 && !dayRe.test(parts[1]) && !timeRe.test(parts[1])) {
+        parsedName = parts[1];
+      }
+
+      results.push({
+        id: 'cls_' + Date.now() + '_' + results.length + '_' + Math.random().toString(36).slice(2, 5),
         code,
-        group: gm ? gm[1].toUpperCase() : '',
-        name,
-        day: dm ? dm[0] : 'Thứ 2',
-        time: tm ? tm[0] : '07:30 - 09:30',
-        room: rm ? rm[0] : 'Chưa rõ phòng',
-        studyPeriod: pm ? pm[0] : ''
-      }, idx));
-    });
-    return results;
+        name: parsedName || `Học phần ${code}`,
+        credits: ref?.credits ?? 3,
+        day: dm ? normalizeDayLabel(dm[1]) : 'Thứ 2',
+        time: tm ? tm[1].replace(/h/gi, ':').replace(/\s+/g, '') : '07:30-10:30',
+        room: roomMatch ? roomMatch[1].trim() : (parts[4] || 'B8-301'),
+        period: periodText,
+        wStart: span.wStart,
+        wEnd: span.wEnd,
+        picked: false,
+        source: sourceLabel
+      });
+    }
+
+    if (!results.length) {
+      showToast('Không nhận diện được dòng TKB chuẩn trong tệp. Hãy kiểm tra định dạng hoặc dán văn bản thủ công.');
+      return;
+    }
+    state.pdfClasses = results;
+    persistAll();
+    renderStudentPdfView();
+    showToast(`Đã trích xuất ${results.length} lớp học từ ${sourceLabel}!`);
   }
 
   async function extractPdfFile(file) {
-    const statusEl = $('pdfUploadStatus');
-    if (statusEl) statusEl.textContent = `Đang đọc và phân tích tệp "${file.name}"...`;
+    if (!file) return;
+    if ($('pdfFileStatus')) $('pdfFileStatus').textContent = `Đang đọc tệp: ${file.name}...`;
     try {
-      if (typeof pdfjsLib === 'undefined') throw new Error('PDF.js chưa sẵn sàng (kiểm tra kết nối mạng).');
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       const buf = await file.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-      let fullLines = [];
-
-      for (let p = 1; p <= pdf.numPages; p++) {
-        const page = await pdf.getPage(p);
-        const content = await page.getTextContent();
-        const rows = [];
-        content.items.forEach(it => {
-          const str = (it.str || '').trim();
-          if (!str) return;
-          const x = it.transform[4];
-          const y = it.transform[5];
-          let row = rows.find(r => Math.abs(r.y - y) <= 4.5);
-          if (!row) { row = { y, items: [] }; rows.push(row); }
-          row.items.push({ x, str });
-        });
-        rows.sort((a, b) => b.y - a.y);
-        rows.forEach(r => {
-          r.items.sort((a, b) => a.x - b.x);
-          fullLines.push(r.items.map(i => i.str).join(' | '));
-        });
-      }
-
-      const parsed = parseTimetableText(fullLines.join('\n'));
-      if (!parsed.length) {
-        if (statusEl) statusEl.textContent = `Không tìm thấy mã môn hợp lệ trong "${file.name}". Bạn có thể dán văn bản TKB ở ô bên dưới.`;
-        showToast('Không trích xuất được lớp học nào từ file PDF này.');
+      if (window.pdfjsLib) {
+        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+        let fullText = '';
+        for (let p = 1; p <= pdf.numPages; p++) {
+          const page = await pdf.getPage(p);
+          const content = await page.getTextContent();
+          const byY = {};
+          content.items.forEach(it => {
+            const y = Math.round(it.transform[5] / 6) * 6;
+            if (!byY[y]) byY[y] = [];
+            byY[y].push({ x: it.transform[4], str: it.str });
+          });
+          Object.keys(byY).map(Number).sort((a, b) => b - a).forEach(y => {
+            const rowTxt = byY[y].sort((a, b) => a.x - b.x).map(x => x.str).join(' | ');
+            fullText += rowTxt + '\n';
+          });
+        }
+        if ($('pdfFileStatus')) $('pdfFileStatus').textContent = `Đã nạp tệp: ${file.name} (${pdf.numPages} trang)`;
+        parseTimetableText(fullText, file.name);
         return;
       }
-      state.pdfClasses = parsed;
-      persistAll();
-      renderStudentPdfView();
-      if (statusEl) statusEl.textContent = `Đã trích xuất thành công ${parsed.length} lớp học từ "${file.name}".`;
-      showToast(`Đã lọc ${parsed.length} lớp học từ file PDF!`);
+      const rawTxt = new TextDecoder('latin1').decode(buf);
+      const matches = [...rawTxt.matchAll(/\(([^()]{2,120})\)\s*Tj/g)].map(m => m[1]).join('\n');
+      if ($('pdfFileStatus')) $('pdfFileStatus').textContent = `Đã đọc tệp: ${file.name}`;
+      parseTimetableText(matches, file.name);
     } catch (err) {
-      console.error(err);
-      if (statusEl) statusEl.textContent = `Lỗi đọc PDF: ${err.message}`;
-      showToast('Không thể đọc file PDF. Hãy thử lại hoặc dán văn bản TKB.');
+      console.warn(err);
+      if ($('pdfFileStatus')) $('pdfFileStatus').textContent = `Lỗi đọc tệp ${file.name}. Bạn có thể dán văn bản thủ công bên dưới.`;
+      showToast('Không thể giải mã tệp PDF này. Vui lòng thử dán văn bản thủ công.');
     }
   }
 
   function downloadSamplePdf() {
-    const toAscii = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[()\\]/g,'');
-    const pdfLines = [
-      'EIU NURPATH 2026 - THOI KHOA BIEU MAU NGANH DIEU DUONG (7720301)',
-      'Ma MH / Nhom | Ten mon hoc | Ngay hoc | Gio hoc | Dia diem hoc | Khoang thoi gian hoc',
-      ...SAMPLE_TKB_ROWS.map(r => toAscii(`${r.code} ${r.group} | ${r.name} | ${r.day} | ${r.time} | ${r.room} | ${r.studyPeriod}`))
+    const lines = [
+      'THOI KHOA BIEU DU KIEN - NGANH DIEU DUONG EIU (CTDT 2026)',
+      ...SAMPLE_TKB_ROWS.map(r => `${r.code} | ${r.name} | ${r.day} | ${r.time} | ${r.room} | ${r.period}`)
     ];
-    let stream = 'BT\n/F1 8.5 Tf\n28 800 Td\n15 TL\n';
-    pdfLines.forEach((l, i) => {
-      stream += (i === 0 ? `(${l}) Tj\n` : `T* (${l}) Tj\n`);
+    let stream = 'BT\n/F1 10 Tf\n36 780 Td\n15 TL\n';
+    lines.forEach((ln, idx) => {
+      const ascii = ln.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[()\\]/g, ' ');
+      stream += idx === 0 ? `(${ascii}) Tj\n` : `T* (${ascii}) Tj\n`;
     });
-    stream += 'ET\n';
+    stream += 'ET';
 
     const objs = [
       '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n',
       '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n',
-      '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n',
-      `4 0 obj << /Length ${stream.length} >> stream\n${stream}endstream endobj\n`,
+      '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 820] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n',
+      `4 0 obj << /Length ${stream.length} >> stream\n${stream}\nendstream endobj\n`,
       '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n'
     ];
     let pdf = '%PDF-1.4\n';
@@ -3356,411 +3696,524 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
     objs.forEach(o => { offsets.push(pdf.length); pdf += o; });
     const xrefPos = pdf.length;
     pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
-    for (let i = 1; i <= objs.length; i++) pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+    offsets.slice(1).forEach(off => { pdf += String(off).padStart(10, '0') + ' 00000 n \n'; });
     pdf += `trailer << /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
 
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
-    a.download = 'TKB_Mau_EIU_NUR_2026.pdf';
+    a.download = 'EIU_TKB_Mau_DieuDuong_2026.pdf';
     a.click();
-    showToast('Đã tải file TKB_Mau_EIU_NUR_2026.pdf.');
-  }
-
-  function isWeekOverlap(a, b) {
-    const aS = a.startWeek || 1, aE = a.endWeek || 10;
-    const bS = b.startWeek || 1, bE = b.endWeek || 10;
-    return Math.max(aS, bS) <= Math.min(aE, bE);
+    showToast('Đã tải tệp EIU_TKB_Mau_DieuDuong_2026.pdf!');
   }
 
   function isTimeOverlap(a, b) {
-    return a.day === b.day && isWeekOverlap(a, b) && Math.max(a.startMin, b.startMin) < Math.min(a.endMin, b.endMin);
+    if (a.day !== b.day) return false;
+    const wa1 = a.wStart || 1, wa2 = a.wEnd || 10;
+    const wb1 = b.wStart || 1, wb2 = b.wEnd || 10;
+    if (wa2 < wb1 || wb2 < wa1) return false;
+    const ta = parseTimeMins(a.time);
+    const tb = parseTimeMins(b.time);
+    if (!ta || !tb) return false;
+    return ta[0] < tb[1] && tb[0] < ta[1];
   }
 
-  function fmtMin(m) {
-    return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
-  }
-
-  function detectClashes(pickedList) {
-    const timeClashes = [];
-    const clashingIds = new Set();
-    for (let i = 0; i < pickedList.length; i++) {
-      for (let j = i + 1; j < pickedList.length; j++) {
-        const a = pickedList[i], b = pickedList[j];
-        if (isTimeOverlap(a, b)) {
-          const sMin = Math.max(a.startMin, b.startMin);
-          const eMin = Math.min(a.endMin, b.endMin);
-          const wS = Math.max(a.startWeek || 1, b.startWeek || 1);
-          const wE = Math.min(a.endWeek || 10, b.endWeek || 10);
-          timeClashes.push({ a, b, window: `${a.day}, ${fmtMin(sMin)}–${fmtMin(eMin)} (Tuần ${wS}–${wE})` });
-          clashingIds.add(a.id);
-          clashingIds.add(b.id);
+  function detectClashes(classes) {
+    const picked = classes.filter(c => c.picked);
+    const clashIds = new Set();
+    const pairs = [];
+    for (let i = 0; i < picked.length; i++) {
+      for (let j = i + 1; j < picked.length; j++) {
+        const a = picked[i], b = picked[j];
+        if (a.code === b.code) {
+          clashIds.add(a.id); clashIds.add(b.id);
+          pairs.push({ a, b, reason: `Chọn trùng 2 lớp cùng mã môn ${a.code}` });
+        } else if (isTimeOverlap(a, b)) {
+          clashIds.add(a.id); clashIds.add(b.id);
+          pairs.push({ a, b, reason: `Trùng lịch ${a.day} (${a.time} & ${b.time}) • ${a.period}` });
         }
       }
     }
-    const byCode = {};
-    pickedList.forEach(c => {
-      if (!byCode[c.code]) byCode[c.code] = [];
-      byCode[c.code].push(c);
-    });
-    const dupCodes = Object.entries(byCode)
-      .filter(([, items]) => items.length > 1)
-      .map(([code, items]) => {
-        items.forEach(it => clashingIds.add(it.id));
-        return { code, items };
-      });
-    return { timeClashes, dupCodes, clashingIds };
+    return { clashIds, pairs };
   }
 
   function getStudentProgressContext() {
-    const src = state.customPlan.length ? state.customPlan : (state.savedProfilePlan.courses || []);
-    const passedSet = new Set(src.filter(c => c.status === 'passed').map(c => c.code));
-    const studyingSet = new Set(src.filter(c => c.status === 'studying').map(c => c.code));
-    return { passedSet, studyingSet, ielts: state.ielts || '5.5' };
+    const sp = state.savedProfilePlan;
+    const activeCourses = (sp.courses && sp.courses.length) ? sp.courses : state.customPlan;
+    const passedSet = new Set(activeCourses.filter(c => c.status === 'passed').map(c => c.code));
+    const studyingSet = new Set(activeCourses.filter(c => c.status === 'studying').map(c => c.code));
+    const ielts = (sp.courses && sp.courses.length) ? (sp.ielts || state.ielts) : state.ielts;
+    return { passedSet, studyingSet, ielts };
   }
 
-  function evaluatePdfEligibility(cls, ctx, stdEval) {
+  function evaluatePdfEligibility(cls, ctx) {
     const catalog = getAllCatalogCourses();
-    const ref = catalog.find(c => c.code === cls.code);
-    const ev = (stdEval && stdEval[cls.code]) || defaultEval(ref);
-    const isBottleneck = !!ev.isBottleneck;
+    const ref = catalog.find(x => x.code === cls.code);
     if (ctx.passedSet.has(cls.code)) {
-      return { status: 'passed', label: 'Đã đạt', reason: 'Môn học đã hoàn thành trong hồ sơ.', isBottleneck };
+      return { ok: false, state: 'passed', text: 'Đã đạt trước đó' };
+    }
+    if (ctx.studyingSet.has(cls.code)) {
+      return { ok: false, state: 'studying', text: 'Đang học kỳ này' };
     }
     if (!ref) {
-      return { status: 'eligible', label: 'Đủ điều kiện', reason: 'Môn ngoài khung chuẩn (không có ràng buộc tiên quyết).', isBottleneck: false };
+      return { ok: true, state: 'eligible', text: 'Đủ điều kiện (Môn ngoài khung)' };
     }
     const missingTq = (ref.prereq || []).filter(p => !ctx.passedSet.has(p));
-    const ieltsMissing = ref.ielts && ieltsNum(ctx.ielts) < ieltsNum(ref.ielts);
-    if (missingTq.length && ieltsMissing) {
-      return { status: 'prereq', label: 'Thiếu TQ & IELTS', reason: `Cần đạt TQ: ${missingTq.join(', ')} và ${ref.ielts}`, isBottleneck, missingTq, ieltsMissing };
+    const ieltsOk = !ref.ielts || ieltsNum(ctx.ielts) >= ieltsNum(ref.ielts);
+    if (missingTq.length && !ieltsOk) {
+      return { ok: false, state: 'blocked', text: `Thiếu TQ: ${missingTq.join(', ')} & ${ref.ielts}` };
     }
     if (missingTq.length) {
-      return { status: 'prereq', label: 'Thiếu tiên quyết', reason: `Cần đạt TQ: ${missingTq.join(', ')}`, isBottleneck, missingTq, ieltsMissing: false };
+      return { ok: false, state: 'blocked', text: `Thiếu TQ: ${missingTq.join(', ')}` };
     }
-    if (ieltsMissing) {
-      return { status: 'ielts', label: `Thiếu ${ref.ielts}`, reason: `Yêu cầu chứng chỉ ${ref.ielts}`, isBottleneck, missingTq: [], ieltsMissing: true };
+    if (!ieltsOk) {
+      return { ok: false, state: 'blocked', text: `Cần ${ref.ielts}` };
     }
-    const okParts = ['Đủ điều kiện đăng ký'];
-    if (isBottleneck) okParts.push('Môn nút cổ chai');
-    return { status: 'eligible', label: 'Đủ điều kiện', reason: okParts.join(' • '), isBottleneck, missingTq: [], ieltsMissing: false };
+    return { ok: true, state: 'eligible', text: 'Đủ điều kiện đăng ký' };
   }
 
   function renderStudentPdfView() {
-    const classes = state.pdfClasses;
-    const picked = classes.filter(c => c.picked);
-    const { timeClashes, dupCodes, clashingIds } = detectClashes(picked);
-    const ctx = getStudentProgressContext();
-    const stdEval = evaluateAll(state.stdCourses, '6.0');
-    const wkCfg = getTermWeekConfig();
+    const sems = state.customSemesters.length ? state.customSemesters : DEFAULT_SEMESTERS_16;
+    const tSel = $('pdfTargetSemSel');
+    if (tSel) {
+      if (!sems.some(s => s.id === Number(state.pdfTargetSem))) state.pdfTargetSem = sems[0]?.id || 1;
+      tSel.innerHTML = sems.map(s => `<option value="${s.id}" ${s.id===Number(state.pdfTargetSem)?'selected':''}>Học kỳ dự kiến: ${esc(semFullLabel(s))}</option>`).join('');
+    }
 
-    if (state.pdfSelectedWeek !== 'all' && Number(state.pdfSelectedWeek) > wkCfg.totalWeeks) {
+    const targetSem = sems.find(s => s.id === Number(state.pdfTargetSem)) || sems[0];
+    const totalWeeks = targetSem?.isSummer ? 10 : 12;
+    const studyWeeks = targetSem?.isSummer ? 8 : 10;
+    if (state.pdfSelectedWeek !== 'all' && Number(state.pdfSelectedWeek) > totalWeeks) {
       state.pdfSelectedWeek = 'all';
     }
+    if ($('pdfTermWeeksNote')) {
+      $('pdfTermWeeksNote').textContent = `Hiển thị đầy đủ ${totalWeeks} tuần trong thời gian đăng ký (Tuần 1–${studyWeeks} thực học, Tuần ${studyWeeks + 1}–${totalWeeks} ôn & thi)`;
+    }
 
-    if ($('pdfSummaryBadge')) $('pdfSummaryBadge').textContent = `${classes.length} lớp đã nạp • ${picked.length} lớp đã chọn`;
-
-    // Populate dynamic Room & Study Period filter dropdowns
-    const rooms = [...new Set(classes.map(c => c.room).filter(Boolean))].sort();
+    const rooms = [...new Set(state.pdfClasses.map(c => c.room).filter(Boolean))];
+    const periods = [...new Set(state.pdfClasses.map(c => c.period).filter(Boolean))];
     if ($('pdfFRoom')) {
-      $('pdfFRoom').innerHTML = `<option value="all">Mọi địa điểm học (${rooms.length})</option>` +
-        rooms.map(r => `<option value="${esc(r)}" ${r===state.pdfFRoom?'selected':''}>${esc(r)}</option>`).join('');
+      $('pdfFRoom').innerHTML = `<option value="all">Mọi địa điểm học</option>` +
+        rooms.map(r => `<option value="${esc(r)}" ${state.pdfFRoom===r?'selected':''}>${esc(r)}</option>`).join('');
     }
-    const periods = [...new Set(classes.map(c => c.studyPeriod || `Tuần ${c.startWeek||1}–${c.endWeek||wkCfg.studyWeeks}`).filter(Boolean))];
     if ($('pdfFPeriod')) {
-      $('pdfFPeriod').innerHTML = `<option value="all">Mọi khoảng thời gian học (${periods.length})</option>` +
-        periods.map(p => `<option value="${esc(p)}" ${p===state.pdfFPeriod?'selected':''}>${esc(p)}</option>`).join('');
+      $('pdfFPeriod').innerHTML = `<option value="all">Mọi khoảng thời gian học</option>` +
+        periods.map(p => `<option value="${esc(p)}" ${state.pdfFPeriod===p?'selected':''}>${esc(p)}</option>`).join('');
     }
 
-    // Clash Warning Banner
-    const banner = $('pdfClashBanner');
-    if (banner) {
-      if (timeClashes.length || dupCodes.length) {
-        banner.classList.add('show');
-        banner.innerHTML = `
-          <div style="font-weight:700;font-size:var(--fs-sm);color:var(--rose)">
-            CẢNH BÁO TRÙNG LỊCH HỌC (${timeClashes.length} cặp trùng giờ/ngày${dupCodes.length ? `, ${dupCodes.length} môn chọn trùng nhóm` : ''})
-          </div>
-          ${timeClashes.map(tc => `
+    const ctx = getStudentProgressContext();
+    const { clashIds, pairs } = detectClashes(state.pdfClasses);
+
+    const cb = $('pdfClashBanner');
+    if (cb) {
+      cb.innerHTML = pairs.length ? `
+        <div class="clash-banner">
+          <div style="font-weight:700;font-size:var(--fs-sm);color:var(--rose)">⚠ Phát hiện ${pairs.length} xung đột trùng giờ / ngày học trong TKB dự kiến!</div>
+          ${pairs.map(p => `
             <div class="clash-item">
-              <div>
-                <strong class="mono" style="color:var(--rose)">${esc(tc.a.code)}</strong> (${esc(tc.a.time)} • ${esc(tc.a.room)})
-                <strong>⟷</strong>
-                <strong class="mono" style="color:var(--rose)">${esc(tc.b.code)}</strong> (${esc(tc.b.time)} • ${esc(tc.b.room)})
-                <span class="badge b-rose" style="margin-left:5px">${esc(tc.window)}</span>
-              </div>
+              <span><strong class="mono" style="color:var(--rose)">${esc(p.a.code)}</strong> trùng với <strong class="mono" style="color:var(--rose)">${esc(p.b.code)}</strong> — ${esc(p.reason)}</span>
               <div style="display:flex;gap:5px">
-                <button class="btn btn-rose btn-xs" data-unpick-id="${esc(tc.a.id)}">Bỏ ${esc(tc.a.code)}</button>
-                <button class="btn btn-rose btn-xs" data-unpick-id="${esc(tc.b.id)}">Bỏ ${esc(tc.b.code)}</button>
+                <button class="btn btn-rose btn-xs" data-unpick-cls="${esc(p.a.id)}">Bỏ ${esc(p.a.code)}</button>
+                <button class="btn btn-rose btn-xs" data-unpick-cls="${esc(p.b.id)}">Bỏ ${esc(p.b.code)}</button>
               </div>
             </div>
           `).join('')}
-          ${dupCodes.map(dc => `
-            <div class="clash-item">
-              <div><strong class="mono" style="color:var(--amber)">${esc(dc.code)}</strong> đang được chọn ${dc.items.length} nhóm lớp khác nhau.</div>
-              <button class="btn btn-amber btn-xs" data-unpick-id="${esc(dc.items[1].id)}">Bỏ nhóm thứ 2</button>
-            </div>
-          `).join('')}
-        `;
-        banner.querySelectorAll('[data-unpick-id]').forEach(b => b.addEventListener('click', () => {
-          const item = state.pdfClasses.find(x => x.id === b.dataset.unpickId);
-          if (item) { item.picked = false; persistAll(); renderStudentPdfView(); }
-        }));
-      } else {
-        banner.classList.remove('show');
-        banner.innerHTML = '';
-      }
+        </div>
+      ` : '';
+      cb.querySelectorAll('[data-unpick-cls]').forEach(b => b.addEventListener('click', () => {
+        const it = state.pdfClasses.find(x => x.id === b.dataset.unpickCls);
+        if (it) { it.picked = false; persistAll(); renderStudentPdfView(); }
+      }));
     }
 
-    // Filter rows
     const q = state.pdfFSearch.trim().toLowerCase();
-    const filtered = classes.filter(c => {
-      const spLbl = c.studyPeriod || `Tuần ${c.startWeek||1}–${c.endWeek||wkCfg.studyWeeks}`;
-      if (q && !`${c.code} ${c.group||''} ${c.name} ${c.room} ${spLbl}`.toLowerCase().includes(q)) return false;
+    const filtered = state.pdfClasses.filter(c => {
+      const el = evaluatePdfEligibility(c, ctx);
+      if (q && !`${c.code} ${c.name}`.toLowerCase().includes(q)) return false;
       if (state.pdfFDay !== 'all' && c.day !== state.pdfFDay) return false;
-      if (state.pdfFSession === 'morning' && c.startMin >= 750) return false;
-      if (state.pdfFSession === 'afternoon' && (c.startMin < 750 || c.startMin >= 1050)) return false;
-      if (state.pdfFSession === 'evening' && c.startMin < 1050) return false;
       if (state.pdfFRoom !== 'all' && c.room !== state.pdfFRoom) return false;
-      if (state.pdfFPeriod !== 'all' && spLbl !== state.pdfFPeriod) return false;
-      const elig = evaluatePdfEligibility(c, ctx, stdEval);
-      if (state.pdfFStatus === 'eligible' && elig.status !== 'eligible') return false;
-      if (state.pdfFStatus === 'ielts' && !elig.ieltsMissing) return false;
-      if (state.pdfFStatus === 'prereq' && !(elig.missingTq && elig.missingTq.length)) return false;
-      if (state.pdfFStatus === 'passed' && elig.status !== 'passed') return false;
+      if (state.pdfFPeriod !== 'all' && c.period !== state.pdfFPeriod) return false;
+      if (state.pdfFSession !== 'all') {
+        const tm = parseTimeMins(c.time);
+        const start = tm ? tm[0] : 480;
+        if (state.pdfFSession === 'morning' && start >= 750) return false;
+        if (state.pdfFSession === 'afternoon' && (start < 750 || start >= 1050)) return false;
+        if (state.pdfFSession === 'evening' && start < 1050) return false;
+      }
+      if (state.pdfFStatus === 'eligible' && !el.ok) return false;
+      if (state.pdfFStatus === 'blocked' && el.ok) return false;
+      if (state.pdfFStatus === 'picked' && !c.picked) return false;
       return true;
     });
 
-    if ($('pdfFilterCount')) $('pdfFilterCount').textContent = `Hiển thị ${filtered.length} / ${classes.length} lớp học`;
+    if ($('pdfListTitle')) {
+      $('pdfListTitle').textContent = `Bộ lọc & Danh sách lớp học trích xuất (${filtered.length} / ${state.pdfClasses.length} lớp)`;
+    }
 
     const tbody = $('pdfTableBody');
     if (tbody) {
       tbody.innerHTML = filtered.length ? filtered.map(c => {
-        const elig = evaluatePdfEligibility(c, ctx, stdEval);
-        const clashWith = picked.find(p => p.id !== c.id && isTimeOverlap(c, p));
-        const dupWith = picked.find(p => p.id !== c.id && p.code === c.code);
-        const isClash = clashingIds.has(c.id);
-        const spLbl = c.studyPeriod || `Tuần ${c.startWeek||1}–${c.endWeek||wkCfg.studyWeeks}`;
+        const el = evaluatePdfEligibility(c, ctx);
+        const isClash = clashIds.has(c.id);
         return `
-          <tr class="${isClash?'row-clash':(c.picked?'row-picked':'')}">
-            <td>
-              <button class="btn btn-xs ${c.picked?'btn-primary':'btn-secondary'}" data-toggle-pick="${esc(c.id)}">
-                ${c.picked ? '✓ Đã chọn' : '+ Chọn'}
-              </button>
-            </td>
-            <td>
-              <strong class="mono">${esc(c.code)}</strong>
-              <span class="badge b-slate mono" style="margin-left:4px">${esc(c.group || 'N01')}</span>
-              <div style="font-size:10.5px;color:var(--muted)">${c.credits} TC</div>
-            </td>
+          <tr style="${isClash ? 'background:rgba(251,113,133,.09)' : ''}">
+            <td><input type="checkbox" data-pick-cls="${esc(c.id)}" ${c.picked?'checked':''} style="width:16px;height:16px;accent-color:var(--sky);cursor:pointer"></td>
+            <td><strong class="mono">${esc(c.code)}</strong> <span class="badge b-slate mono">${c.credits} TC</span></td>
             <td>${esc(c.name)}</td>
-            <td><span class="badge b-slate">${esc(c.day)}</span></td>
-            <td class="mono" style="white-space:nowrap">${esc(c.time)}</td>
+            <td><span class="badge b-sky">${esc(c.day)}</span></td>
+            <td class="mono">${esc(c.time)}</td>
             <td>${esc(c.room)}</td>
-            <td style="color:var(--sky);font-size:11.5px">${esc(spLbl)}</td>
+            <td style="font-size:11px;color:var(--text-sec)">${esc(c.period)}</td>
             <td>
-              <div style="display:flex;flex-direction:column;gap:4px">
-                <span class="badge ${elig.status==='eligible'?'b-teal':(elig.status==='passed'?'b-indigo':'b-amber')}">${esc(elig.label)}</span>
-                ${clashWith ? `<span class="badge b-rose">${c.picked?'Trùng giờ':'Sẽ trùng giờ'} với ${esc(clashWith.code)}</span>` : ''}
-                ${dupWith ? `<span class="badge b-amber">Trùng mã ${esc(dupWith.code)}</span>` : ''}
-              </div>
+              <span class="badge ${el.ok ? 'b-teal' : (el.state==='passed'?'b-indigo':'b-rose')}">${esc(el.text)}</span>
+              ${isClash ? `<span class="badge b-rose" style="margin-left:4px">⚠ Trùng lịch</span>` : ''}
             </td>
-            <td><button class="btn btn-rose btn-xs" data-del-pdf="${esc(c.id)}" title="Xóa dòng">✕</button></td>
           </tr>
         `;
-      }).join('') : `<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--muted)">Chưa có dữ liệu TKB. Hãy tải lên file <strong>.pdf</strong>, dán văn bản TKB hoặc thêm lớp thủ công ở trên.</td></tr>`;
+      }).join('') : `<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--muted)">Chưa có dữ liệu lớp học. Hãy tải file <strong>.pdf</strong> lên hoặc tải tệp TKB mẫu ở trên.</td></tr>`;
 
-      tbody.querySelectorAll('[data-toggle-pick]').forEach(b => b.addEventListener('click', () => {
-        const item = state.pdfClasses.find(x => x.id === b.dataset.togglePick);
-        if (item) { item.picked = !item.picked; persistAll(); renderStudentPdfView(); }
-      }));
-      tbody.querySelectorAll('[data-del-pdf]').forEach(b => b.addEventListener('click', () => {
-        state.pdfClasses = state.pdfClasses.filter(x => x.id !== b.dataset.delPdf);
-        persistAll(); renderStudentPdfView();
+      tbody.querySelectorAll('[data-pick-cls]').forEach(chk => chk.addEventListener('change', e => {
+        const it = state.pdfClasses.find(x => x.id === chk.dataset.pickCls);
+        if (it) { it.picked = e.target.checked; persistAll(); renderStudentPdfView(); }
       }));
     }
 
-    // Weekly Timetable Stats & Target Semester Selector
-    const uniquePickedTC = [...new Map(picked.map(c => [c.code, c])).values()].reduce((s, c) => s + (Number(c.credits)||0), 0);
-    const maxTC = wkCfg.isSummer ? 10 : 18;
-    if ($('pdfPickedStats')) {
-      $('pdfPickedStats').innerHTML = `
-        <span class="badge b-sky mono">Đã chọn: ${picked.length} lớp • ${uniquePickedTC} / ${maxTC} TC</span>
-        <span class="badge b-slate">${wkCfg.studyWeeks} tuần học + 2 tuần ôn/thi (${wkCfg.totalWeeks} tuần)</span>
-        ${uniquePickedTC > maxTC ? `<span class="badge b-rose">Vượt tải >${maxTC} TC</span>` : `<span class="badge b-teal">Trong giới hạn ≤${maxTC} TC</span>`}
-        ${timeClashes.length ? `<span class="badge b-rose">${timeClashes.length} cặp trùng giờ</span>` : `<span class="badge b-teal">Không trùng giờ</span>`}
-      `;
-    }
-    const tSemSel = $('pdfTargetSemSel');
-    if (tSemSel) {
-      tSemSel.innerHTML = state.customSemesters.map(s => `<option value="${s.id}" ${s.id===Number(state.pdfTargetSem)?'selected':''}>Học kỳ: ${esc(semFullLabel(s))}</option>`).join('');
+    const picked = state.pdfClasses.filter(c => c.picked);
+    const pickedTC = picked.reduce((s, c) => s + (Number(c.credits) || 0), 0);
+    if ($('pdfGridTitle')) {
+      $('pdfGridTitle').textContent = `Lưới Thời khóa biểu dự kiến (${picked.length} môn đã chọn • ${pickedTC} TC)`;
     }
 
-    // Full Weeks Selector Bar (Tuần 1 -> Tuần 12 / 10)
-    const wkBar = $('pdfWeekBar');
-    if (wkBar) {
-      let pills = `<button class="week-pill ${state.pdfSelectedWeek==='all'?'active':''}" data-wk-sel="all">Tất cả ${wkCfg.totalWeeks} tuần</button>`;
-      for (let w = 1; w <= wkCfg.totalWeeks; w++) {
-        const isExam = w > wkCfg.studyWeeks;
-        const active = String(state.pdfSelectedWeek) === String(w);
-        pills += `<button class="week-pill ${isExam?'exam-wk':''} ${active?'active':''}" data-wk-sel="${w}" title="${isExam?'Tuần học bù, ôn thi & thi':'Tuần thực học'}">Tuần ${w}${isExam?' (Thi)':''}</button>`;
+    const wb = $('pdfWeekBar');
+    if (wb) {
+      let pills = `<button class="week-pill ${state.pdfSelectedWeek==='all'?'active':''}" data-wk-pick="all">Tất cả ${totalWeeks} tuần</button>`;
+      for (let w = 1; w <= totalWeeks; w++) {
+        const isExam = w > studyWeeks;
+        pills += `<button class="week-pill ${isExam?'exam-wk':''} ${String(state.pdfSelectedWeek)===String(w)?'active':''}" data-wk-pick="${w}">Tuần ${w}${isExam?' (Thi)':''}</button>`;
       }
-      wkBar.innerHTML = pills;
-      wkBar.querySelectorAll('[data-wk-sel]').forEach(b => b.addEventListener('click', () => {
-        state.pdfSelectedWeek = b.dataset.wkSel === 'all' ? 'all' : Number(b.dataset.wkSel);
+      wb.innerHTML = pills;
+      wb.querySelectorAll('[data-wk-pick]').forEach(b => b.addEventListener('click', () => {
+        state.pdfSelectedWeek = b.dataset.wkPick;
         renderStudentPdfView();
       }));
     }
 
-    // Full Weeks Allocation Matrix (Shows ALL weeks in registration period)
-    const wkMatrix = $('pdfWeekMatrix');
-    if (wkMatrix) {
-      let headCells = `<th style="text-align:left;min-width:150px">Môn đã chọn / Tuần</th>`;
-      for (let w = 1; w <= wkCfg.totalWeeks; w++) {
-        const isExam = w > wkCfg.studyWeeks;
-        headCells += `<th style="${isExam?'color:var(--amber)':''}">T${w}${isExam?'<br><span style="font-size:9px;font-weight:500">Thi</span>':''}</th>`;
-      }
-      const bodyRows = picked.length ? picked.map(c => {
-        const sW = c.startWeek || 1;
-        const eW = Math.min(c.endWeek || wkCfg.studyWeeks, wkCfg.studyWeeks);
-        const isClash = clashingIds.has(c.id);
-        let cells = `<td class="wk-course"><strong class="mono">${esc(c.code)}</strong> <span style="color:var(--muted)">(${esc(c.day)}, ${esc(c.time)})</span></td>`;
-        for (let w = 1; w <= wkCfg.totalWeeks; w++) {
-          if (w > wkCfg.studyWeeks) {
-            cells += `<td class="wk-exam">Thi</td>`;
-          } else if (w >= sW && w <= eW) {
-            cells += `<td class="${isClash?'wk-clash':'wk-on'}">●</td>`;
-          } else {
-            cells += `<td style="color:var(--muted)">–</td>`;
+    const wm = $('pdfWeekMatrix');
+    if (wm) {
+      if (!picked.length) {
+        wm.innerHTML = '';
+      } else {
+        let headCols = '';
+        for (let w = 1; w <= totalWeeks; w++) headCols += `<th>T${w}</th>`;
+        const rowsHtml = picked.map(c => {
+          const isClash = clashIds.has(c.id);
+          let cells = '';
+          for (let w = 1; w <= totalWeeks; w++) {
+            const active = w >= (c.wStart || 1) && w <= (c.wEnd || studyWeeks);
+            cells += `<td class="${active ? (isClash ? 'wk-cell-clash' : 'wk-cell-on') : ''}">${active ? '×' : ''}</td>`;
           }
-        }
-        return `<tr>${cells}</tr>`;
-      }).join('') : `<tr><td colspan="${wkCfg.totalWeeks + 1}" style="padding:12px;color:var(--muted)">Chọn môn ở bảng trên để xem phân bổ chi tiết qua đầy đủ ${wkCfg.totalWeeks} tuần (${wkCfg.studyWeeks} tuần thực học + 2 tuần học bù, ôn thi & thi).</td></tr>`;
-
-      wkMatrix.innerHTML = `<table class="wk-matrix"><thead><tr>${headCells}</tr></thead><tbody>${bodyRows}</tbody></table>`;
-    }
-
-    // 7-Day Grid filtered by Selected Week
-    const wGrid = $('pdfWeekGrid');
-    if (wGrid) {
-      const selW = state.pdfSelectedWeek;
-      const isExamWeek = selW !== 'all' && selW > wkCfg.studyWeeks;
-      if (isExamWeek) {
-        wGrid.innerHTML = `<div style="grid-column:1/-1;padding:24px;text-align:center;background:rgba(251,191,36,.08);border:1px dashed var(--amber);border-radius:11px;color:var(--amber);font-weight:600">Tuần ${selW} thuộc giai đoạn học bù (nếu có), ôn thi và thi kết thúc học phần (${wkCfg.semLabel}).</div>`;
-      } else {
-        const activePicked = selW === 'all'
-          ? picked
-          : picked.filter(c => selW >= (c.startWeek || 1) && selW <= Math.min(c.endWeek || wkCfg.studyWeeks, wkCfg.studyWeeks));
-        const sessions = [
-          { key:'morning', label:'Sáng\n(07:30-11:30)', match: m => m < 750 },
-          { key:'afternoon', label:'Chiều\n(12:30-16:30)', match: m => m >= 750 && m < 1050 },
-          { key:'evening', label:'Tối\n(sau 17:30)', match: m => m >= 1050 }
-        ];
-        let wHtml = `<div class="wk-head">${selW==='all'?'Buổi / Thứ':`Tuần ${selW}`}</div>` + DAYS_ORDER.map(d => `<div class="wk-head">${d}</div>`).join('');
-        sessions.forEach(ss => {
-          wHtml += `<div class="wk-sess">${ss.label.replace('\n','<br>')}</div>`;
-          DAYS_ORDER.forEach(d => {
-            const cellItems = activePicked.filter(c => c.day === d && ss.match(c.startMin)).sort((a,b) => a.startMin - b.startMin);
-            wHtml += `<div class="wk-cell">${cellItems.map(c => `
-              <div class="wk-item ${clashingIds.has(c.id)?'is-clash':''}">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
-                  <strong class="mono">${esc(c.code)}</strong>
-                  ${clashingIds.has(c.id) ? `<span class="badge b-rose" style="padding:0 4px;font-size:9.5px">TRÙNG</span>` : `<span style="font-size:10px;color:var(--muted)">${esc(c.group||'N01')}</span>`}
-                </div>
-                <div class="mono" style="color:var(--sky);font-size:10.5px">${esc(c.time)}</div>
-                <div style="color:var(--text-sec)">Phòng: ${esc(c.room)}</div>
-                <div style="color:var(--muted);font-size:10px">${esc(c.studyPeriod || `Tuần ${c.startWeek||1}–${c.endWeek||wkCfg.studyWeeks}`)}</div>
-              </div>
-            `).join('')}</div>`;
-          });
-        });
-        wGrid.innerHTML = wHtml;
+          return `<tr><td class="subj-col"><strong class="mono">${esc(c.code)}</strong> • ${esc(c.day)} (${esc(c.time)})</td>${cells}</tr>`;
+        }).join('');
+        wm.innerHTML = `
+          <table class="week-matrix">
+            <thead><tr><th style="text-align:left;padding-left:9px">Môn đã chọn / Phân bổ ${totalWeeks} tuần</th>${headCols}</tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        `;
       }
     }
 
-    // Smart Recommendations (3 Panels)
-    if ($('pdfRecContext')) {
-      $('pdfRecContext').textContent = `Đối chiếu theo Hồ sơ hiện tại: Đã đạt ${ctx.passedSet.size} môn • IELTS ${ctx.ielts==='none'?'Chưa đạt 5.5':ctx.ielts}.`;
+    const wg = $('pdfWeeklyGrid');
+    if (wg) {
+      const days = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
+      const sessions = [
+        { key: 'morning', label: 'Sáng\n(07:30–11:30)', test: m => m < 750 },
+        { key: 'afternoon', label: 'Chiều\n(12:30-16:30)', test: m => m >= 750 && m < 1050 },
+        { key: 'evening', label: 'Tối\n(Sau 17:30)', test: m => m >= 1050 }
+      ];
+      const wkFilter = state.pdfSelectedWeek === 'all' ? null : Number(state.pdfSelectedWeek);
+      const visiblePicked = wkFilter
+        ? picked.filter(c => wkFilter >= (c.wStart || 1) && wkFilter <= (c.wEnd || studyWeeks))
+        : picked;
+
+      wg.innerHTML = `
+        <table class="tt-table">
+          <thead>
+            <tr>
+              <th class="tt-slot-lbl">Buổi / Thứ</th>
+              ${days.map(d => `<th>${d}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${sessions.map(ses => `
+              <tr>
+                <td class="tt-slot-lbl" style="white-space:pre-line">${ses.label}</td>
+                ${days.map(day => {
+                  const items = visiblePicked.filter(c => {
+                    if (c.day !== day) return false;
+                    const tm = parseTimeMins(c.time);
+                    return ses.test(tm ? tm[0] : 480);
+                  });
+                  return `<td>${items.map(c => `
+                    <div class="tt-pill ${clashIds.has(c.id)?'clash':''}">
+                      <div class="mono" style="font-weight:700;color:var(--text)">${esc(c.code)}</div>
+                      <div style="color:var(--text-sec)">${esc(c.time)} • ${esc(c.room)}</div>
+                      <div style="color:var(--muted);font-size:10px">${esc(c.period)}</div>
+                    </div>
+                  `).join('')}</td>`;
+                }).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
     }
-    const readyNow = [], clashEligible = [], blockedOrDone = [];
-    classes.forEach(c => {
-      if (c.picked) return;
-      const elig = evaluatePdfEligibility(c, ctx, stdEval);
-      if (elig.status === 'eligible') {
-        const cl = picked.find(p => isTimeOverlap(c, p) || p.code === c.code);
-        if (cl) {
-          const alt = classes.find(x => x.code === c.code && x.id !== c.id && !picked.some(p => isTimeOverlap(x, p)));
-          clashEligible.push({ cls: c, elig, clashWith: cl, alt });
-        } else {
-          readyNow.push({ cls: c, elig });
-        }
-      } else {
-        blockedOrDone.push({ cls: c, elig });
-      }
-    });
-    readyNow.sort((a, b) => (b.elig.isBottleneck ? 1 : 0) - (a.elig.isBottleneck ? 1 : 0));
 
     const rGrid = $('pdfRecGrid');
     if (rGrid) {
+      const canLearn = [], clashGood = [], blocked = [];
+      state.pdfClasses.forEach(c => {
+        const el = evaluatePdfEligibility(c, ctx);
+        if (el.ok) {
+          const overlapsPicked = !c.picked && picked.some(p => p.code === c.code || isTimeOverlap(p, c));
+          if (overlapsPicked) clashGood.push(c);
+          else canLearn.push(c);
+        } else {
+          blocked.push({ c, reason: el.text });
+        }
+      });
+
       rGrid.innerHTML = `
-        <div class="rec-box">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <strong style="color:var(--teal);font-size:var(--fs-sm)">Có thể đăng ký học ngay</strong>
-            <span class="badge b-teal">${readyNow.length}</span>
-          </div>
-          <div class="rec-list">
-            ${readyNow.length ? readyNow.map(x => `
-              <div class="rec-item">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-                  <strong class="mono">${esc(x.cls.code)} (${x.cls.credits} TC)</strong>
-                  <button class="btn btn-primary btn-xs" data-rec-pick="${esc(x.cls.id)}">+ Chọn vào TKB</button>
+        <div class="card">
+          <div style="font-weight:700;font-size:var(--fs-sm);color:var(--teal);margin-bottom:8px">Có thể đăng ký ngay (${canLearn.length} lớp)</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            ${canLearn.length ? canLearn.map(c => `
+              <div class="card-elev" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <div style="min-width:0">
+                  <strong class="mono" style="font-size:var(--fs-xs)">${esc(c.code)}</strong> <span class="badge b-slate">${c.credits} TC</span>
+                  <div style="font-size:11px;color:var(--text-sec)">${esc(c.name)}</div>
+                  <div style="font-size:10.5px;color:var(--muted)">${esc(c.day)} • ${esc(c.time)} • ${esc(c.period)}</div>
                 </div>
-                <div>${esc(x.cls.name)}</div>
-                <div style="color:var(--sky)">${esc(x.cls.day)} • ${esc(x.cls.time)} • ${esc(x.cls.room)}</div>
-                <div style="color:var(--teal)">${esc(x.elig.reason)}</div>
+                ${c.picked
+                  ? `<span class="badge b-teal">✓ Đã chọn</span>`
+                  : `<button class="btn btn-primary btn-xs" data-rec-pick="${esc(c.id)}">+ Chọn</button>`}
               </div>
-            `).join('') : `<div style="color:var(--muted);font-size:var(--fs-xs)">Không còn môn nào chưa chọn đủ điều kiện.</div>`}
+            `).join('') : `<div style="font-size:var(--fs-xs);color:var(--muted)">Chưa có lớp đủ điều kiện trong danh sách.</div>`}
           </div>
         </div>
 
-        <div class="rec-box">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <strong style="color:var(--amber);font-size:var(--fs-sm)">Đủ điều kiện nhưng trùng giờ</strong>
-            <span class="badge b-amber">${clashEligible.length}</span>
-          </div>
-          <div class="rec-list">
-            ${clashEligible.length ? clashEligible.map(x => `
-              <div class="rec-item">
-                <strong class="mono">${esc(x.cls.code)} — ${esc(x.cls.day)} ${esc(x.cls.time)}</strong>
-                <div style="color:var(--rose)">Trùng lịch với <strong class="mono">${esc(x.clashWith.code)}</strong></div>
-                ${x.alt ? `<div style="color:var(--teal)">Có nhóm khác không trùng: ${esc(x.alt.day)} ${esc(x.alt.time)} <button class="btn btn-teal btn-xs" data-rec-pick="${esc(x.alt.id)}">Chọn nhóm này</button></div>` : ''}
+        <div class="card">
+          <div style="font-weight:700;font-size:var(--fs-sm);color:var(--amber);margin-bottom:8px">Đủ điều kiện nhưng trùng giờ (${clashGood.length} lớp)</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            ${clashGood.length ? clashGood.map(c => `
+              <div class="card-elev">
+                <strong class="mono" style="font-size:var(--fs-xs);color:var(--amber)">${esc(c.code)}</strong> — <span style="font-size:11px">${esc(c.name)}</span>
+                <div style="font-size:10.5px;color:var(--muted);margin-top:2px">Trùng với lớp đã chọn vào ${esc(c.day)} (${esc(c.time)})</div>
               </div>
-            `).join('') : `<div style="color:var(--muted);font-size:var(--fs-xs)">Không có môn đủ điều kiện bị trùng giờ.</div>`}
+            `).join('') : `<div style="font-size:var(--fs-xs);color:var(--muted)">Không có môn đủ điều kiện nào bị trùng giờ.</div>`}
           </div>
         </div>
 
-        <div class="rec-box">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <strong style="color:var(--muted);font-size:var(--fs-sm)">Chưa đủ điều kiện / Đã đạt</strong>
-            <span class="badge b-slate">${blockedOrDone.length}</span>
-          </div>
-          <div class="rec-list">
-            ${blockedOrDone.length ? blockedOrDone.map(x => `
-              <div class="rec-item">
-                <div style="display:flex;justify-content:space-between;gap:6px">
-                  <strong class="mono">${esc(x.cls.code)}</strong>
-                  <span class="badge ${x.elig.status==='passed'?'b-indigo':'b-rose'}">${esc(x.elig.label)}</span>
-                </div>
-                <div style="color:var(--muted)">${esc(x.elig.reason)}</div>
+        <div class="card">
+          <div style="font-weight:700;font-size:var(--fs-sm);color:var(--rose);margin-bottom:8px">Chưa đủ điều kiện / Đã đạt (${blocked.length} lớp)</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            ${blocked.length ? blocked.map(x => `
+              <div class="card-elev">
+                <strong class="mono" style="font-size:var(--fs-xs)">${esc(x.c.code)}</strong> — <span style="font-size:11px">${esc(x.c.name)}</span>
+                <div style="font-size:10.5px;color:var(--rose);margin-top:2px">${esc(x.reason)}</div>
               </div>
-            `).join('') : `<div style="color:var(--muted);font-size:var(--fs-xs)">Trống.</div>`}
+            `).join('') : `<div style="font-size:var(--fs-xs);color:var(--muted)">Tất cả các môn đều đủ điều kiện.</div>`}
           </div>
         </div>
       `;
+
       rGrid.querySelectorAll('[data-rec-pick]').forEach(b => b.addEventListener('click', () => {
         const item = state.pdfClasses.find(x => x.id === b.dataset.recPick);
         if (item) { item.picked = true; persistAll(); renderStudentPdfView(); showToast(`Đã chọn ${item.code} vào TKB!`); }
       }));
     }
+  }
+
+  // ==================== TAB 05 (ADMIN): DASHBOARD, ACCESS LOGS, BLOCKLIST & COPYRIGHT ====================
+  function renderAdminLiveSection() {
+    const rawLogs = getAccessLogs();
+    const now = Date.now();
+    let dirty = false;
+    rawLogs.forEach(l => {
+      if (l.status === 'online' && l.id !== TAB_SESSION_ID && (now - (l.lastSeen || l.loginAt)) > 20000) {
+        l.status = 'offline';
+        l.logoutAt = l.lastSeen || now;
+        dirty = true;
+      }
+    });
+    if (dirty) saveAccessLogs(rawLogs);
+
+    const bl = getBlocklist();
+    const onlineCount = rawLogs.filter(l => l.status === 'online').length;
+    const blockedAttempts = rawLogs.filter(l => l.status === 'blocked').length;
+    const uniqueEmails = new Set(rawLogs.filter(l => l.status !== 'blocked').map(l => l.email)).size;
+
+    if ($('admKpiGrid')) {
+      $('admKpiGrid').innerHTML = `
+        <div class="card">
+          <div style="font-size:var(--fs-xs);color:var(--muted)">Đang truy cập (Online)</div>
+          <div class="mono" style="font-size:var(--fs-xl);font-weight:700;color:var(--emerald)"><span class="status-dot dot-online"></span>${onlineCount} phiên</div>
+        </div>
+        <div class="card">
+          <div style="font-size:var(--fs-xs);color:var(--muted)">Tổng lượt truy cập</div>
+          <div class="mono" style="font-size:var(--fs-xl);font-weight:700;color:var(--sky)">${rawLogs.length} lượt</div>
+        </div>
+        <div class="card">
+          <div style="font-size:var(--fs-xs);color:var(--muted)">Tài khoản lạ / Đang chặn</div>
+          <div class="mono" style="font-size:var(--fs-xl);font-weight:700;color:${bl.length||blockedAttempts?'var(--rose)':'var(--teal)'}">${bl.length} TK (${blockedAttempts} chặn)</div>
+        </div>
+        <div class="card">
+          <div style="font-size:var(--fs-xs);color:var(--muted)">Người dùng duy nhất</div>
+          <div class="mono" style="font-size:var(--fs-xl);font-weight:700;color:var(--teal)">${uniqueEmails} email</div>
+        </div>
+      `;
+    }
+
+    const q = state.admLogSearch.trim().toLowerCase();
+    const f = state.admLogFilter;
+    const filtered = rawLogs.filter(l => {
+      if (f !== 'all' && l.status !== f) return false;
+      if (q && !`${l.email} ${l.name} ${l.mssv} ${l.reason||''} ${l.device||''}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const admCfg = getAdminConfig();
+    const tbody = $('admLogBody');
+    if (tbody) {
+      tbody.innerHTML = filtered.length ? filtered.map(l => {
+        const isMe = l.id === TAB_SESSION_ID;
+        const isAdmEmail = l.email.toLowerCase() === admCfg.email.toLowerCase();
+        const isBlockedNow = !!bl.find(b => b.pattern.toLowerCase() === l.email.toLowerCase());
+        const stHtml = l.status === 'online'
+          ? `<span class="badge b-teal"><span class="status-dot dot-online"></span>Đang truy cập${isMe?' (Bạn)':''}</span>`
+          : (l.status === 'blocked'
+            ? `<span class="badge b-rose"><span class="status-dot dot-blocked"></span>Bị chặn</span>`
+            : `<span class="badge b-slate"><span class="status-dot dot-offline"></span>Đã thoát</span>`);
+        const dur = l.status === 'blocked' ? (l.reason || 'Từ chối') : fmtDuration(l.loginAt, l.status === 'online' ? now : l.logoutAt);
+        return `
+          <tr>
+            <td>${stHtml}</td>
+            <td>
+              <div style="font-weight:700;color:var(--text)">${esc(l.name || l.email)}</div>
+              <div class="mono" style="font-size:11px;color:var(--sky)">${esc(l.email)}</div>
+              <span class="badge ${l.role==='admin'?'b-rose':(l.role==='advisor'?'b-teal':'b-slate')}" style="margin-top:3px">${esc(roleLabel(l.role))}</span>
+            </td>
+            <td class="mono" style="white-space:nowrap">${fmtDateTime(l.loginAt)}</td>
+            <td>
+              <div class="mono" style="font-size:11px">${l.status==='online' ? 'Hoạt động: ' + fmtDateTime(l.lastSeen) : (l.logoutAt ? 'Thoát: ' + fmtDateTime(l.logoutAt) : '—')}</div>
+              <div style="font-size:11px;color:${l.status==='blocked'?'var(--rose)':'var(--muted)'}">Thời lượng / Ghi chú: <strong>${esc(dur)}</strong></div>
+            </td>
+            <td style="color:var(--muted)">${esc(l.device || '—')}</td>
+            <td>
+              <div style="display:flex;gap:5px;flex-wrap:wrap">
+                ${l.status==='online' && !isMe ? `<button class="btn btn-amber btn-xs" data-adm-kick="${esc(l.id)}" data-adm-kemail="${esc(l.email)}">Ngắt phiên</button>` : ''}
+                ${!isAdmEmail ? (isBlockedNow
+                  ? `<button class="btn btn-teal btn-xs" data-adm-unblock="${esc(l.email)}">Bỏ chặn</button>`
+                  : `<button class="btn btn-rose btn-xs" data-adm-block="${esc(l.email)}">Chặn TK</button>`)
+                  : `<span style="font-size:11px;color:var(--muted)">Admin</span>`}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('') : `<tr><td colspan="6" style="text-align:center;padding:22px;color:var(--muted)">Chưa có bản ghi truy cập nào khớp bộ lọc.</td></tr>`;
+
+      tbody.querySelectorAll('[data-adm-kick]').forEach(b => b.addEventListener('click', () => {
+        const sid = b.dataset.admKick;
+        const em = b.dataset.admKemail;
+        try { localStorage.setItem(FORCE_KICK_KEY, JSON.stringify({ sessionId: sid, email: em, at: Date.now() })); } catch {}
+        const logs = getAccessLogs();
+        const found = logs.find(x => x.id === sid);
+        if (found) { found.status = 'offline'; found.logoutAt = Date.now(); saveAccessLogs(logs); }
+        renderAdminLiveSection();
+        showToast(`Đã ngắt phiên truy cập của ${em}!`);
+      }));
+      tbody.querySelectorAll('[data-adm-block]').forEach(b => b.addEventListener('click', () => {
+        blockAccountPattern(b.dataset.admBlock, 'Bị Quản trị viên chặn từ nhật ký truy cập');
+      }));
+      tbody.querySelectorAll('[data-adm-unblock]').forEach(b => b.addEventListener('click', () => {
+        unblockAccountPattern(b.dataset.admUnblock);
+      }));
+    }
+
+    const blBox = $('admBlockList');
+    if (blBox) {
+      blBox.innerHTML = bl.length ? bl.map(b => `
+        <div class="block-item">
+          <div>
+            <strong class="mono" style="color:var(--rose)">${esc(b.pattern)}</strong>
+            <div style="color:var(--muted)">${esc(b.reason || 'Tài khoản lạ')} • Chặn lúc ${fmtDateTime(b.at)}</div>
+          </div>
+          <button class="btn btn-teal btn-xs" data-bl-del="${esc(b.pattern)}">Bỏ chặn</button>
+        </div>
+      `).join('') : `<div style="padding:12px;text-align:center;font-size:var(--fs-xs);color:var(--muted);border:1px dashed var(--border2);border-radius:10px">Chưa chặn tài khoản nào.</div>`;
+      blBox.querySelectorAll('[data-bl-del]').forEach(b => b.addEventListener('click', () => unblockAccountPattern(b.dataset.blDel)));
+    }
+  }
+
+  function blockAccountPattern(pattern, reason) {
+    const p = String(pattern || '').trim().toLowerCase();
+    if (!p) { showToast('Vui lòng nhập email hoặc từ khóa cần chặn.'); return; }
+    const adm = getAdminConfig();
+    if (p === adm.email.toLowerCase()) { showToast('Không thể tự chặn email Quản trị viên!'); return; }
+    const bl = getBlocklist();
+    if (!bl.some(x => x.pattern.toLowerCase() === p)) {
+      bl.unshift({ pattern: p, reason: (reason || '').trim() || 'Tài khoản lạ bị chặn bởi Admin', at: Date.now() });
+      saveBlocklist(bl);
+    }
+    const logs = getAccessLogs();
+    logs.forEach(l => {
+      if (l.status === 'online' && (l.email.toLowerCase() === p || l.email.toLowerCase().includes(p))) {
+        l.status = 'offline';
+        l.logoutAt = Date.now();
+      }
+    });
+    saveAccessLogs(logs);
+    try { localStorage.setItem(FORCE_KICK_KEY, JSON.stringify({ email: p, at: Date.now() })); } catch {}
+    renderAdminLiveSection();
+    showToast(`Đã chặn tài khoản "${p}"!`);
+  }
+
+  function unblockAccountPattern(pattern) {
+    const p = String(pattern || '').trim().toLowerCase();
+    saveBlocklist(getBlocklist().filter(x => x.pattern.toLowerCase() !== p));
+    renderAdminLiveSection();
+    showToast(`Đã bỏ chặn "${p}".`);
+  }
+
+  function renderAdminView() {
+    renderAdminLiveSection();
+    const adm = getAdminConfig();
+    const cp = getCopyrightConfig();
+    if ($('chkAdmAllowlist')) $('chkAdmAllowlist').checked = !!adm.strictAllowlist;
+    if ($('admAllowlistInput') && document.activeElement !== $('admAllowlistInput')) {
+      $('admAllowlistInput').value = (adm.allowlist || []).join('\n');
+    }
+    if ($('admCfgEmail') && document.activeElement !== $('admCfgEmail')) $('admCfgEmail').value = adm.email;
+    if ($('cpOwnerInput') && document.activeElement !== $('cpOwnerInput')) $('cpOwnerInput').value = cp.owner;
+    if ($('cpYearInput') && document.activeElement !== $('cpYearInput')) $('cpYearInput').value = cp.year;
+    if ($('cpOrgInput') && document.activeElement !== $('cpOrgInput')) $('cpOrgInput').value = cp.org;
+    if ($('cpNoticeInput') && document.activeElement !== $('cpNoticeInput')) $('cpNoticeInput').value = cp.notice;
+  }
+
+  function exportAccessLogsCsv() {
+    const logs = getAccessLogs();
+    const cp = getCopyrightConfig();
+    const rows = [['Trạng thái','Email','Họ tên','Vai trò','Thời gian vào','Hoạt động cuối','Thời gian thoát','Thiết bị','Ghi chú']];
+    logs.forEach(l => {
+      rows.push([l.status, l.email, l.name, roleLabel(l.role), fmtDateTime(l.loginAt), fmtDateTime(l.lastSeen), fmtDateTime(l.logoutAt), l.device, l.reason || '']);
+    });
+    rows.push([]);
+    rows.push([`Bản quyền: © ${cp.year} ${cp.owner} — ${cp.org}`, cp.notice]);
+    const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
+    a.download = `EIU_NurPath_NhatKyTruyCap_${Date.now()}.csv`;
+    a.click();
+    showToast('Đã xuất tệp CSV nhật ký truy cập!');
   }
 
   // ==================== MODALS, SHARE, CSV, AUTH ====================
@@ -3770,7 +4223,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
   function openCourseModal(mode, course = null) {
     $('cfMode').value = mode;
     $('cfOrigCode').value = course ? course.code : '';
-    $('courseModalTitle').textContent = mode === 'edit-std' ? `✏️ Sửa môn ${course.code}` : (mode === 'add-custom' ? '＋ Tạo môn mới (Lộ trình cá nhân)' : '＋ Thêm môn vào Lộ trình chuẩn');
+    $('courseModalTitle').textContent = mode === 'edit-std' ? `Sửa môn ${course.code}` : (mode === 'add-custom' ? '+ Tạo môn mới (Lộ trình cá nhân)' : '+ Thêm môn vào Lộ trình chuẩn');
     const semList = mode === 'add-custom' ? state.customSemesters : DEFAULT_SEMESTERS_16.filter(s => s.id !== 16);
     $('cfSlot').innerHTML = semList.map(s => `<option value="${s.id}">${esc(semFullLabel(s))}</option>`).join('');
     $('cfCode').value = course ? course.code : '';
@@ -3789,7 +4242,10 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
     $('accEmail').value = state.user.email;
     $('accName').value = state.user.name || '';
     $('accMssv').value = state.user.mssv || '';
-    $('accRole').value = state.user.role || 'student';
+    const isAdmin = state.user.role === 'admin';
+    $('accEmail').readOnly = isAdmin;
+    $('accRole').disabled = isAdmin;
+    $('accRole').value = isAdmin ? 'advisor' : (state.user.role || 'student');
     $('accErr').classList.remove('show');
     openModal('accountModal');
   }
@@ -3815,45 +4271,77 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
       renderAll();
       closeModal('shareModal');
       switchTab('custom');
-      showToast(`🔗 Đã nạp lộ trình (${dec.courses.length} môn) vào Mục 03!`);
+      showToast(`Đã nạp lộ trình (${dec.courses.length} môn) vào Mục 03!`);
     } catch {
-      showToast('⚠️ Mã chia sẻ không hợp lệ.');
+      showToast('Mã chia sẻ không hợp lệ.');
     }
   }
 
   function exportCsv(list, semList, suffix) {
+    const cp = getCopyrightConfig();
     const rows = [['Học kỳ','Mã môn','Tên môn','Tín chỉ','Khối','Trạng thái','IELTS']];
     [...list].sort((a,b) => a.slot - b.slot).forEach(c => {
       rows.push([slotLabel(c.slot, semList), c.code, c.name, c.credits, c.block, c.status, c.ielts]);
     });
+    rows.push([]);
+    rows.push([`Bản quyền: © ${cp.year} ${cp.owner}`, cp.org, cp.notice]);
     const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
     a.download = `EIU_NurPath_2026_${suffix}.csv`;
     a.click();
-    showToast('⬇️ Đã xuất tệp CSV!');
+    showToast('Đã xuất tệp CSV!');
   }
 
-  function logoutUser() {
+  function logoutUser(reasonMsg = '') {
+    endSessionTracking();
     localStorage.removeItem(SESSION_KEY);
     state.user = null;
+    state.adminLoginMode = false;
+    $('adminLoginBox')?.classList.remove('show');
+    if ($('loginRoleGroup')) $('loginRoleGroup').style.display = 'block';
+    if ($('loginAdminPass')) $('loginAdminPass').value = '';
     closeModal('accountModal');
     $('appShell')?.classList.remove('authenticated');
     $('loginOverlay')?.classList.add('open');
+    if (reasonMsg) {
+      const err = $('loginErr');
+      if (err) { err.textContent = reasonMsg; err.classList.add('show'); }
+      showToast(reasonMsg);
+    }
   }
 
-  function completeLogin(email, name, mssv, role) {
-    const normRole = (role === 'advisor' || role === 'Cố vấn học tập') ? 'advisor' : 'student';
+  function completeLogin(email, name, mssv, role, adminVerified = false) {
+    const cleanEmail = email.trim().toLowerCase();
+    const normRole = (role === 'admin' && adminVerified)
+      ? 'admin'
+      : ((role === 'advisor' || role === 'Cố vấn học tập') ? 'advisor' : 'student');
+
+    if (normRole !== 'admin') {
+      const blockReason = checkEmailBlocked(cleanEmail);
+      if (blockReason) {
+        recordBlockedAttempt(cleanEmail, normRole, blockReason);
+        const err = $('loginErr');
+        if (err) {
+          err.textContent = `Tài khoản bị từ chối truy cập: ${blockReason}`;
+          err.classList.add('show');
+        }
+        return false;
+      }
+    }
+
     state.user = {
-      email: email.trim().toLowerCase(),
-      name: (name || '').trim() || email.split('@')[0],
-      mssv: (mssv || '').trim(),
-      role: normRole
+      email: cleanEmail,
+      name: (name || '').trim() || (normRole === 'admin' ? 'Quản trị viên (Admin)' : cleanEmail.split('@')[0]),
+      mssv: (mssv || '').trim() || (normRole === 'admin' ? 'ADMIN-01' : ''),
+      role: normRole,
+      loginAt: Date.now()
     };
     localStorage.setItem(SESSION_KEY, JSON.stringify(state.user));
     $('loginOverlay')?.classList.remove('open');
     $('appShell')?.classList.add('authenticated');
     loadAccountData();
+    startSessionTracking();
     if (location.hash.startsWith('#plan=')) {
       const code = decodeURIComponent(location.hash.slice(6));
       if (normRole === 'advisor') {
@@ -3867,9 +4355,10 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
       history.replaceState(null, '', location.pathname);
     } else {
       renderAll();
-      switchTab(normRole === 'advisor' ? 'advisor' : 'overview');
+      switchTab(normRole === 'admin' ? 'admin' : (normRole === 'advisor' ? 'advisor' : 'overview'));
     }
     showToast(`Chào mừng ${state.user.name} (${roleLabel(normRole)})!`);
+    return true;
   }
 
   // ==================== BIND EVENTS ====================
@@ -3888,6 +4377,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
     $('btnRailTheme')?.addEventListener('click', toggleTheme);
     $('btnMobileTheme')?.addEventListener('click', toggleTheme);
     $('loginThemeToggle')?.addEventListener('click', toggleTheme);
+
     document.querySelectorAll('[data-tab]').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
@@ -3912,10 +4402,34 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
       showToast('Đã cập nhật trình độ Tiếng Anh!');
     });
 
-    // Login Form
+    // Login Form & Protected Admin Mode
+    const syncAdminLoginBox = () => {
+      const adm = getAdminConfig();
+      const v = ($('loginEmail')?.value || '').trim().toLowerCase();
+      const isAdmEmail = v && v === adm.email.toLowerCase();
+      const show = state.adminLoginMode || isAdmEmail;
+      $('adminLoginBox')?.classList.toggle('show', show);
+      if ($('loginRoleGroup')) $('loginRoleGroup').style.display = show ? 'none' : 'block';
+    };
+    $('btnEnterAdminMode')?.addEventListener('click', () => {
+      const adm = getAdminConfig();
+      state.adminLoginMode = true;
+      if ($('loginEmail')) $('loginEmail').value = adm.email;
+      if ($('loginName') && !$('loginName').value) $('loginName').value = getCopyrightConfig().owner;
+      syncAdminLoginBox();
+      $('loginAdminPass')?.focus();
+    });
+    $('btnCancelAdminMode')?.addEventListener('click', () => {
+      state.adminLoginMode = false;
+      if ($('loginEmail')) $('loginEmail').value = '';
+      if ($('loginAdminPass')) $('loginAdminPass').value = '';
+      $('loginErr')?.classList.remove('show');
+      syncAdminLoginBox();
+    });
     $('loginEmail')?.addEventListener('input', e => {
       const v = e.target.value.trim();
       const h = $('loginDomainHint');
+      syncAdminLoginBox();
       if (!h) return;
       if (!v) { h.className = ''; h.textContent = 'Nhập email có đuôi @eiu.edu.vn để xác thực.'; }
       else if (EIU_EMAIL_RE.test(v)) { h.className = 'hint-ok'; h.textContent = '✓ Hợp lệ — Email thuộc miền @eiu.edu.vn'; }
@@ -3925,16 +4439,40 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
       e.preventDefault();
       const email = $('loginEmail').value.trim();
       const err = $('loginErr');
+      const adm = getAdminConfig();
+      const isTryingAdmin = state.adminLoginMode || email.toLowerCase() === adm.email.toLowerCase();
+
       if (!EIU_EMAIL_RE.test(email)) {
-        err.textContent = '🚫 Từ chối truy cập: Hệ thống chỉ chấp nhận email có đuôi miền @eiu.edu.vn (không chấp nhận @gmail.com hoặc miền ngoài).';
+        recordBlockedAttempt(email, 'student', 'Email không thuộc đuôi miền @eiu.edu.vn');
+        err.textContent = 'Từ chối truy cập: Hệ thống chỉ chấp nhận email có đuôi miền @eiu.edu.vn (không chấp nhận @gmail.com hoặc miền ngoài).';
         err.classList.add('show');
         return;
       }
+
+      if (isTryingAdmin) {
+        if (email.toLowerCase() !== adm.email.toLowerCase()) {
+          recordBlockedAttempt(email, 'admin', 'Cố gắng đăng nhập chế độ Admin bằng email không hợp lệ');
+          err.textContent = 'Từ chối: Email này không phải tài khoản Quản trị viên (Admin).';
+          err.classList.add('show');
+          return;
+        }
+        const pass = $('loginAdminPass')?.value || '';
+        if (hashSecret(pass) !== adm.passHash) {
+          recordBlockedAttempt(email, 'admin', 'Sai mật khẩu Quản trị viên (Admin)');
+          err.textContent = 'Mật khẩu Quản trị viên không chính xác. Vui lòng thử lại.';
+          err.classList.add('show');
+          return;
+        }
+        err.classList.remove('show');
+        completeLogin(email, $('loginName').value || getCopyrightConfig().owner, $('loginMssv').value || 'ADMIN-01', 'admin', true);
+        return;
+      }
+
       err.classList.remove('show');
-      completeLogin(email, $('loginName').value, $('loginMssv').value, $('loginRole').value);
+      completeLogin(email, $('loginName').value, $('loginMssv').value, $('loginRole').value, false);
     });
-    $('btnDemoSv')?.addEventListener('click', () => completeLogin('linh.nguyen.sns26@eiu.edu.vn', 'Nguyễn Thùy Linh', '2677203018', 'student'));
-    $('btnDemoAdvisor')?.addEventListener('click', () => completeLogin('co.van@eiu.edu.vn', 'ThS. Trần Minh Khoa', 'GV-KHSK-01', 'advisor'));
+    $('btnDemoSv')?.addEventListener('click', () => completeLogin('linh.nguyen.sns26@eiu.edu.vn', 'Nguyễn Thùy Linh', '2677203018', 'student', false));
+    $('btnDemoAdvisor')?.addEventListener('click', () => completeLogin('co.van@eiu.edu.vn', 'ThS. Trần Minh Khoa', 'GV-KHSK-01', 'advisor', false));
 
     // Overview
     $('ovSearchInput')?.addEventListener('input', e => { state.ovSearch = e.target.value; renderOverviewSearch(); });
@@ -3979,16 +4517,16 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
         }
       });
       state.isDirty = true; persistAll(); closeModal('batchModal'); renderAll();
-      showToast(`📋 Đã cập nhật ${cnt} môn học!`);
+      showToast(`Đã cập nhật ${cnt} môn học!`);
     });
     $('btnLoadTemplate')?.addEventListener('click', () => {
       state.customPlan = state.stdCourses.map(c => ({...clone(c), status: c.slot <= 4 ? 'passed' : (c.slot === 5 ? 'studying' : 'planned')}));
       state.isDirty = true; persistAll(); renderAll();
-      showToast('📥 Đã nạp khung mẫu 186 TC (bấm "Lưu vào hồ sơ sinh viên" để đồng bộ).');
+      showToast('Đã nạp khung mẫu 186 TC (bấm "Lưu vào hồ sơ sinh viên" để đồng bộ).');
     });
     $('btnCustomClear')?.addEventListener('click', () => {
       state.customPlan = []; state.isDirty = true; persistAll(); renderAll();
-      showToast('🗑️ Đã xóa trống bảng tự thiết kế.');
+      showToast('Đã xóa trống bảng tự thiết kế.');
     });
     $('btnCustomCsv')?.addEventListener('click', () => exportCsv(state.customPlan, state.customSemesters, 'CaNhan'));
     $('btnCustomAddCourse')?.addEventListener('click', () => openCourseModal('add-custom'));
@@ -4002,21 +4540,21 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
         err.classList.remove('show');
         upsertRosterStudent(dec, 'Mã EIU26');
         $('advCodeInput').value = '';
-        showToast(`✅ Đã kiểm toán & lưu SV ${dec.profile.name} vào danh sách!`);
+        showToast(`Đã kiểm toán & lưu SV ${dec.profile.name} vào danh sách!`);
       } catch (ex) {
-        err.textContent = `⚠️ ${ex.message || 'Mã chia sẻ không hợp lệ. Vui lòng dán mã bắt đầu bằng EIU26_...'}`;
+        err.textContent = `${ex.message || 'Mã chia sẻ không hợp lệ. Vui lòng dán mã bắt đầu bằng EIU26_...'}`;
         err.classList.add('show');
       }
     });
     $('btnAdvDemo1')?.addEventListener('click', () => {
       const code = buildDemoStudentCode(1);
       upsertRosterStudent(decodePlanPayload(code), 'SV Mẫu 1');
-      showToast('👩‍🎓 Đã nạp SV mẫu 1 (Nguyễn Thùy Linh)!');
+      showToast('Đã nạp SV mẫu 1 (Nguyễn Thùy Linh)!');
     });
     $('btnAdvDemo2')?.addEventListener('click', () => {
       const code = buildDemoStudentCode(2);
       upsertRosterStudent(decodePlanPayload(code), 'SV Mẫu 2');
-      showToast('👨‍🎓 Đã nạp SV mẫu 2 (Trần Minh Khoa)!');
+      showToast('Đã nạp SV mẫu 2 (Trần Minh Khoa)!');
     });
     $('btnAdvScanLocal')?.addEventListener('click', scanLocalBrowserStudents);
     $('advRosterSearch')?.addEventListener('input', e => { state.advSearch = e.target.value; renderAdvisorView(); });
@@ -4026,86 +4564,181 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
     }));
 
     // Student PDF Timetable Events
-    const dz = $('pdfDropzone'), fi = $('pdfFileInput');
-    dz?.addEventListener('click', () => fi?.click());
-    dz?.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
-    dz?.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
-    dz?.addEventListener('drop', e => {
-      e.preventDefault(); dz.classList.remove('drag-over');
-      const file = e.dataTransfer?.files?.[0];
-      if (file) extractPdfFile(file);
+    $('pdfDropzone')?.addEventListener('click', () => $('pdfFileInput')?.click());
+    $('pdfFileInput')?.addEventListener('change', e => { if (e.target.files?.[0]) extractPdfFile(e.target.files[0]); });
+    $('pdfDropzone')?.addEventListener('dragover', e => { e.preventDefault(); $('pdfDropzone').classList.add('dragover'); });
+    $('pdfDropzone')?.addEventListener('dragleave', () => $('pdfDropzone').classList.remove('dragover'));
+    $('pdfDropzone')?.addEventListener('drop', e => {
+      e.preventDefault(); $('pdfDropzone').classList.remove('dragover');
+      if (e.dataTransfer.files?.[0]) extractPdfFile(e.dataTransfer.files[0]);
     });
-    fi?.addEventListener('change', e => {
-      const file = e.target.files?.[0];
-      if (file) extractPdfFile(file);
-      e.target.value = '';
+    $('btnDownloadSamplePdf')?.addEventListener('click', downloadSamplePdf);
+    $('btnParseManualText')?.addEventListener('click', () => {
+      const txt = $('pdfManualText')?.value.trim();
+      if (!txt) { showToast('Vui lòng dán nội dung thời khóa biểu trước.'); return; }
+      parseTimetableText(txt, 'Văn bản thủ công');
     });
-    $('btnPdfDownloadSample')?.addEventListener('click', downloadSamplePdf);
-    $('btnPdfClear')?.addEventListener('click', () => {
-      state.pdfClasses = []; persistAll(); renderStudentPdfView();
-      showToast('Đã xóa dữ liệu TKB.');
+    $('btnClearPdfData')?.addEventListener('click', () => {
+      state.pdfClasses = [];
+      state.pdfSelectedWeek = 'all';
+      persistAll();
+      renderStudentPdfView();
+      showToast('Đã xóa danh sách TKB dự kiến.');
     });
-    $('btnPdfParsePaste')?.addEventListener('click', () => {
-      const parsed = parseTimetableText($('pdfPasteText')?.value || '');
-      if (!parsed.length) { showToast('Không tìm thấy mã môn hợp lệ trong văn bản đã dán.'); return; }
-      state.pdfClasses = parsed; persistAll(); renderStudentPdfView();
-      showToast(`Đã trích xuất ${parsed.length} lớp học!`);
-    });
-    $('btnPdfAddManual')?.addEventListener('click', () => {
-      const cfg = getTermWeekConfig();
-      const sample = makePdfClass({ code:'NUR 350', group:'N01', name:'Chăm sóc sức khỏe người cao tuổi', day:'Thứ 6', time:'09:45 - 11:45', room:'B1.208', studyPeriod:`Tuần 1–${cfg.studyWeeks}${cfg.isSummer?' (HK Hè)':' (07/09 – 15/11/2026)'}`, picked:true }, state.pdfClasses.length);
-      state.pdfClasses.unshift(sample); persistAll(); renderStudentPdfView();
-      showToast('Đã thêm lớp NUR 350 vào bảng TKB.');
-    });
+    $('pdfTargetSemSel')?.addEventListener('change', e => { state.pdfTargetSem = Number(e.target.value); renderStudentPdfView(); });
     $('pdfFSearch')?.addEventListener('input', e => { state.pdfFSearch = e.target.value; renderStudentPdfView(); });
     $('pdfFDay')?.addEventListener('change', e => { state.pdfFDay = e.target.value; renderStudentPdfView(); });
     $('pdfFSession')?.addEventListener('change', e => { state.pdfFSession = e.target.value; renderStudentPdfView(); });
     $('pdfFRoom')?.addEventListener('change', e => { state.pdfFRoom = e.target.value; renderStudentPdfView(); });
     $('pdfFPeriod')?.addEventListener('change', e => { state.pdfFPeriod = e.target.value; renderStudentPdfView(); });
     $('pdfFStatus')?.addEventListener('change', e => { state.pdfFStatus = e.target.value; renderStudentPdfView(); });
-    $('pdfTargetSemSel')?.addEventListener('change', e => { state.pdfTargetSem = Number(e.target.value); state.pdfSelectedWeek = 'all'; renderStudentPdfView(); });
+
     $('btnPdfAutoPick')?.addEventListener('click', () => {
+      if (!state.pdfClasses.length) { showToast('Chưa có dữ liệu lớp học để gợi ý.'); return; }
       const ctx = getStudentProgressContext();
-      const stdEval = evaluateAll(state.stdCourses, '6.0');
-      const wkCfg = getTermWeekConfig();
-      const maxTC = wkCfg.isSummer ? 10 : 18;
       state.pdfClasses.forEach(c => { c.picked = false; });
-      const candidates = state.pdfClasses
-        .map(c => ({ c, elig: evaluatePdfEligibility(c, ctx, stdEval) }))
-        .filter(x => x.elig.status === 'eligible')
-        .sort((a, b) => (b.elig.isBottleneck ? 1 : 0) - (a.elig.isBottleneck ? 1 : 0));
       const chosen = [];
-      let totalTC = 0;
-      candidates.forEach(({ c }) => {
+      let tcSum = 0;
+      state.pdfClasses.forEach(c => {
+        const el = evaluatePdfEligibility(c, ctx);
+        if (!el.ok) return;
+        const tc = Number(c.credits) || 0;
+        if (tcSum + tc > 18) return;
         if (chosen.some(p => p.code === c.code || isTimeOverlap(p, c))) return;
-        if (totalTC + (Number(c.credits)||0) > maxTC) return;
         c.picked = true;
         chosen.push(c);
-        totalTC += (Number(c.credits)||0);
+        tcSum += tc;
       });
-      persistAll(); renderStudentPdfView();
-      showToast(`Đã tự động xếp ${chosen.length} môn không trùng giờ (${totalTC} TC)!`);
+      persistAll();
+      renderStudentPdfView();
+      showToast(`Đã tự động chọn ${chosen.length} môn không trùng lịch (${tcSum} TC)!`);
     });
-    $('btnPdfPushToCustom')?.addEventListener('click', () => {
+
+    $('btnPdfPushCustom')?.addEventListener('click', () => {
       const picked = state.pdfClasses.filter(c => c.picked);
-      if (!picked.length) { showToast('⚠️ Hãy chọn ít nhất 1 lớp học trong TKB.'); return; }
-      const { timeClashes } = detectClashes(picked);
-      if (timeClashes.length) { showToast('⚠️ Vui lòng xử lý các cặp trùng giờ trước khi đưa vào Mục 03!'); return; }
-      const targetSlot = Number(state.pdfTargetSem) || state.customSemesters[0]?.id || 1;
+      if (!picked.length) { showToast('Vui lòng chọn ít nhất 1 môn trong bảng trên.'); return; }
+      const { pairs } = detectClashes(state.pdfClasses);
+      if (pairs.length) {
+        showToast('Cảnh báo: TKB đang có môn trùng lịch. Hãy xử lý trước khi đẩy sang Mục 03.');
+        return;
+      }
+      const targetSlot = Number(state.pdfTargetSem) || 1;
+      const catalog = getAllCatalogCourses();
       let added = 0;
-      picked.forEach(c => {
-        if (!state.customPlan.some(x => x.code === c.code)) {
-          const ref = getAllCatalogCourses().find(x => x.code === c.code);
+      picked.forEach(p => {
+        const ex = state.customPlan.find(x => x.code === p.code);
+        if (ex) { ex.slot = targetSlot; ex.status = 'studying'; added++; }
+        else {
+          const ref = catalog.find(x => x.code === p.code);
           state.customPlan.push({
-            ...(ref ? clone(ref) : { code:c.code, name:c.name, credits:c.credits, lt:c.credits, th:0, block:'NGANH', prereq:[], coreq:[], prevStudy:[], equiv:[], ielts:'' }),
-            slot: targetSlot, status: 'studying'
+            code: p.code, name: p.name, credits: Number(p.credits) || 3,
+            lt: ref?.lt ?? Number(p.credits) ?? 3, th: ref?.th ?? 0,
+            slot: targetSlot, block: ref?.block || 'NGANH',
+            prereq: ref?.prereq || [], coreq: ref?.coreq || [], prevStudy: [], equiv: [],
+            ielts: ref?.ielts || '', status: 'studying'
           });
           added++;
         }
       });
-      state.isDirty = true; persistAll(); renderAll(); switchTab('custom');
-      showToast(`💾 Đã đưa ${added} môn mới vào ${slotLabel(targetSlot, state.customSemesters)} (Mục 03)!`);
+      state.isDirty = true;
+      persistAll();
+      renderAll();
+      switchTab('custom');
+      showToast(`Đã đưa ${added} môn sang ${slotLabel(targetSlot, state.customSemesters)} ở Mục 03!`);
     });
+
+    // Admin Dashboard Events
+    $('btnAdmRefresh')?.addEventListener('click', () => { renderAdminLiveSection(); showToast('Đã làm mới nhật ký truy cập.'); });
+    $('btnAdmExportLogs')?.addEventListener('click', exportAccessLogsCsv);
+    $('btnAdmClearLogs')?.addEventListener('click', () => {
+      const kept = getAccessLogs().filter(l => l.status === 'online');
+      saveAccessLogs(kept);
+      renderAdminLiveSection();
+      showToast('Đã dọn sạch các bản ghi đã thoát / bị chặn.');
+    });
+    $('admLogSearch')?.addEventListener('input', e => { state.admLogSearch = e.target.value; renderAdminLiveSection(); });
+    $('admLogFilter')?.addEventListener('change', e => { state.admLogFilter = e.target.value; renderAdminLiveSection(); });
+    $('admBlockForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      blockAccountPattern($('admBlockEmail')?.value, $('admBlockReason')?.value);
+      if ($('admBlockEmail')) $('admBlockEmail').value = '';
+      if ($('admBlockReason')) $('admBlockReason').value = '';
+    });
+    $('btnAdmSaveAllowlist')?.addEventListener('click', () => {
+      const adm = getAdminConfig();
+      adm.strictAllowlist = !!$('chkAdmAllowlist')?.checked;
+      adm.allowlist = ($('admAllowlistInput')?.value || '').split(/[\n,;]+/).map(x => x.trim().toLowerCase()).filter(Boolean);
+      saveAdminConfig(adm);
+      showToast(adm.strictAllowlist ? `Đã bật Danh sách trắng (${adm.allowlist.length} email).` : 'Đã lưu cấu hình (tắt Danh sách trắng).');
+    });
+    $('admCopyrightForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const owner = ($('cpOwnerInput')?.value || '').trim();
+      if (!owner) { showToast('Tên chủ sở hữu bản quyền không được để trống.'); return; }
+      saveCopyrightConfig({
+        owner,
+        year: ($('cpYearInput')?.value || '2026').trim(),
+        org: ($('cpOrgInput')?.value || '').trim(),
+        notice: ($('cpNoticeInput')?.value || '').trim()
+      });
+      renderCopyrightUI();
+      showToast('Đã lưu và cập nhật thông tin bản quyền trên toàn trang!');
+    });
+    $('admCredForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const adm = getAdminConfig();
+      const err = $('admCredErr');
+      const newEmail = ($('admCfgEmail')?.value || '').trim().toLowerCase();
+      const curPass = $('admCfgCurPass')?.value || '';
+      const newPass = $('admCfgNewPass')?.value || '';
+      if (!EIU_EMAIL_RE.test(newEmail)) {
+        err.textContent = 'Email Admin phải có đuôi miền @eiu.edu.vn.';
+        err.classList.add('show');
+        return;
+      }
+      if (hashSecret(curPass) !== adm.passHash) {
+        err.textContent = 'Mật khẩu hiện tại không đúng.';
+        err.classList.add('show');
+        return;
+      }
+      if (newPass && newPass.length < 6) {
+        err.textContent = 'Mật khẩu mới phải có ít nhất 6 ký tự.';
+        err.classList.add('show');
+        return;
+      }
+      err.classList.remove('show');
+      adm.email = newEmail;
+      if (newPass) adm.passHash = hashSecret(newPass);
+      saveAdminConfig(adm);
+      if (state.user && state.user.role === 'admin') {
+        state.user.email = newEmail;
+        localStorage.setItem(SESSION_KEY, JSON.stringify(state.user));
+        renderShellUser();
+      }
+      $('admCfgCurPass').value = '';
+      $('admCfgNewPass').value = '';
+      showToast('Đã cập nhật email & mật khẩu Quản trị viên!');
+    });
+    $('btnOpenCopyright')?.addEventListener('click', openCopyrightModal);
+
+    // Cross-tab instant kick / block sync & unload cleanup
+    window.addEventListener('storage', e => {
+      if (!state.user) return;
+      if (state.user.role === 'admin' && state.activeTab === 'admin' && (e.key === ACCESS_LOG_KEY || e.key === BLOCKLIST_KEY)) {
+        renderAdminLiveSection();
+      }
+      if (state.user.role !== 'admin' && (e.key === BLOCKLIST_KEY || e.key === FORCE_KICK_KEY)) {
+        const blockReason = checkEmailBlocked(state.user.email);
+        if (blockReason) { logoutUser(`Tài khoản của bạn đã bị Quản trị viên chặn: ${blockReason}`); return; }
+        try {
+          const kick = JSON.parse(localStorage.getItem(FORCE_KICK_KEY) || 'null');
+          if (kick && (kick.sessionId === TAB_SESSION_ID || kick.email === state.user.email.toLowerCase()) && kick.at > (state.user.loginAt || 0)) {
+            logoutUser('Phiên truy cập của bạn đã bị Quản trị viên ngắt kết nối.');
+          }
+        } catch {}
+      }
+    });
+    window.addEventListener('beforeunload', endSessionTracking);
 
     // Course Form (Strict validation)
     $('courseForm')?.addEventListener('submit', e => {
@@ -4116,17 +4749,17 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
       const name = $('cfName').value.trim();
       const err = $('courseFormErr');
       if (!code || !name) {
-        err.textContent = '⚠️ Vui lòng nhập đầy đủ Mã môn và Tên môn học (không được để trống).';
+        err.textContent = 'Vui lòng nhập đầy đủ Mã môn và Tên môn học (không được để trống).';
         err.classList.add('show');
-        showToast('⚠️ Mã môn và Tên môn không được để trống!');
+        showToast('Mã môn và Tên môn không được để trống!');
         return;
       }
       const targetArr = mode === 'add-custom' ? state.customPlan : state.stdCourses;
       const isDup = targetArr.some(c => c.code === code && (mode !== 'edit-std' || code !== orig));
       if (isDup) {
-        err.textContent = `⚠️ Mã môn ${code} đã tồn tại.`;
+        err.textContent = `Mã môn ${code} đã tồn tại.`;
         err.classList.add('show');
-        showToast(`⚠️ Trùng mã môn ${code}!`);
+        showToast(`Trùng mã môn ${code}!`);
         return;
       }
       err.classList.remove('show');
@@ -4150,7 +4783,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
         state.stdSelected = code;
       }
       persistAll(); closeModal('courseModal'); renderAll();
-      showToast(`💾 Đã lưu môn học ${code}`);
+      showToast(`Đã lưu môn học ${code}`);
     });
 
     // Account, Share & Reset Modals
@@ -4158,14 +4791,23 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
       e.preventDefault();
       const email = $('accEmail').value.trim();
       if (!EIU_EMAIL_RE.test(email)) {
-        $('accErr').textContent = '🚫 Email phải có đuôi miền @eiu.edu.vn.';
+        $('accErr').textContent = 'Email phải có đuôi miền @eiu.edu.vn.';
         $('accErr').classList.add('show');
         return;
       }
-      completeLogin(email, $('accName').value, $('accMssv').value, $('accRole').value);
+      if (state.user?.role === 'admin') {
+        state.user.name = ($('accName').value || '').trim() || 'Quản trị viên (Admin)';
+        state.user.mssv = ($('accMssv').value || '').trim() || 'ADMIN-01';
+        localStorage.setItem(SESSION_KEY, JSON.stringify(state.user));
+        renderAll();
+        closeModal('accountModal');
+        showToast('Đã cập nhật hồ sơ Quản trị viên!');
+        return;
+      }
+      completeLogin(email, $('accName').value, $('accMssv').value, $('accRole').value, false);
       closeModal('accountModal');
     });
-    $('btnLogout')?.addEventListener('click', logoutUser);
+    $('btnLogout')?.addEventListener('click', () => logoutUser());
     $('btnCopyCode')?.addEventListener('click', () => copyText($('shareCodeOut').value));
     $('btnCopyLink')?.addEventListener('click', () => copyText($('shareLinkOut').value));
     $('btnApplyShare')?.addEventListener('click', () => applyShareCodeToCustom($('shareCodeIn').value));
@@ -4174,7 +4816,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
       loadAccountData();
       closeModal('resetModal');
       renderAll();
-      showToast('↺ Đã khôi phục dữ liệu gốc cho tài khoản hiện tại!');
+      showToast('Đã khôi phục dữ liệu gốc cho tài khoản hiện tại!');
     });
 
     document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
@@ -4186,6 +4828,7 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.5}
   function init() {
     try { applyTheme(localStorage.getItem(THEME_KEY) || 'dark'); } catch { applyTheme('dark'); }
     bindEvents();
+    renderCopyrightUI();
     $('appShell')?.classList.remove('authenticated');
     $('loginOverlay')?.classList.add('open');
   }
